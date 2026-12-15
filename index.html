@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>La Voce Quotidiana — Giustizia, mafia e diritti</title>
-<meta name="description" content="Archivio curato da Beatrice: dossier su giustizia, mafia, corruzione, letteratura e diritti, con fatti accertati, accuse, difese e fonti, senza condanne anticipate." />
+<meta name="description" content="Beatrice, project worker e critica giornalistica: Digital Humanities, ricerca e verifica delle fonti, progettazione culturale ed editoriale, archivi digitali, NLP, serious games e dossier su giustizia, mafia, letteratura e diritti." />
 <meta name="author" content="Beatrice" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121211" />
@@ -448,8 +448,7 @@
       --rule:#000; --rule-soft:#bbb; --accent:#8f1d17; --chip:#fff; --card:#fff; --accent-soft:#fff; }
     body{ font-size:11pt; padding-bottom:0; }
     .topbar .update-tag, nav.main, .ticker, .tools, .archive-count, .lead-links,
-    .read-btn, .card .open-link, .contact, .to-top, .progress, dialog, .skip-link,
-
+    .read-btn, .card .open-link, .contact, .to-top, .progress, dialog, .skip-link{ display:none!important; }
     .wrap{ max-width:none; padding:0; }
     .hero,.grid,.books,.beninati-grid,.index-grid,.editorial-grid,.bio-grid,.paths{ grid-template-columns:1fr; }
     .lead{ border-right:0; padding-right:0; } .side{ padding-left:0; }
@@ -591,6 +590,127 @@
   }
   @media print{ .pub-recent{ border:0; padding:0; } .pub-book{ break-inside:avoid; }
     .pub-list > li{ break-inside:avoid; } }
+
+  /* portfolio di Beatrice: sezione di profilo, non dossier */
+  .portfolio{scroll-margin-top:96px}
+  .portfolio-lead{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:38px;align-items:start;margin-bottom:34px}
+  .portfolio-lead .dossier-intro{margin-bottom:16px}
+  .portfolio-lead p{color:var(--ink-2);line-height:1.7}
+  .portfolio-lead p a,.portfolio-links a{font-weight:700;text-decoration-color:var(--accent)}
+  .portfolio-lead p a:hover,.portfolio-links a:hover{color:var(--accent)}
+  .portfolio-facts{border:1px solid var(--rule-soft);border-top:3px solid var(--accent);background:var(--accent-soft);padding:22px}
+  .portfolio-facts h3{font-family:var(--sans);font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;margin:0 0 14px}
+  .portfolio-facts dl{margin:0}
+  .portfolio-facts div{padding:11px 0;border-top:1px solid var(--rule-soft)}
+  .portfolio-facts div:first-child{border-top:0;padding-top:0}
+  .portfolio-facts dt{font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .portfolio-facts dd{margin:0;color:var(--ink-2);line-height:1.55}
+  .portfolio-facts dd a{font-weight:700;text-decoration-color:var(--accent)}
+  .portfolio-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--rule);padding-bottom:9px;margin:38px 0 22px}
+  .portfolio-subhead h3{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15;margin:0;font-weight:900}
+  .portfolio-subhead p{margin:0;color:var(--muted);font-style:italic}
+  .portfolio-path{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule-soft)}
+  .portfolio-path article{padding:24px;border-right:1px solid var(--rule-soft)}
+  .portfolio-path article:last-child{border-right:0}
+  .portfolio-path .label,.project-card .label,.experience-card .label{font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .portfolio-path h4,.experience-card h4{font-family:var(--serif);font-size:1.35rem;line-height:1.25;margin:0 0 10px}
+  .portfolio-path p,.experience-card p{color:var(--ink-2);line-height:1.65;margin:0 0 12px}
+  .portfolio-path ul{margin:0;padding-left:20px;color:var(--ink-2);line-height:1.6}
+  .portfolio-path li{margin-bottom:6px}
+  .project-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .portfolio-count{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin:0 0 20px}
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+  .project-card{border:1px solid var(--rule-soft);border-top:3px solid var(--rule);background:var(--card);padding:26px;display:flex;flex-direction:column;min-width:0}
+  .project-card[hidden]{display:none}
+  .project-card h4{font-family:var(--serif);font-size:clamp(1.45rem,2.6vw,1.9rem);line-height:1.18;margin:0 0 7px;font-weight:900}
+  .project-card .subtitle{font-family:var(--sans);font-size:.88rem;font-weight:700;color:var(--muted);margin:0 0 14px}
+  .project-card>p{color:var(--ink-2);line-height:1.65;margin:0 0 16px}
+  .project-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 18px;padding:0}
+  .project-tags li{font-family:var(--sans);font-size:.78rem;font-weight:600;border:1px solid var(--rule-soft);background:var(--chip);border-radius:999px;padding:7px 11px}
+  .project-card details{margin-top:auto;border-top:1px solid var(--rule-soft);padding-top:14px}
+  .project-card summary{cursor:pointer;font-family:var(--sans);font-size:.84rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);padding:8px 0;min-height:40px}
+  .project-card summary:hover{text-decoration:underline;text-underline-offset:4px}
+  .project-detail{padding-top:8px}
+  .project-detail h5{font-family:var(--sans);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:16px 0 7px}
+  .project-detail h5:first-child{margin-top:4px}
+  .project-detail p{color:var(--ink-2);line-height:1.65;margin:0}
+  .portfolio-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-family:var(--sans);font-size:.88rem}
+  .portfolio-links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 0}
+  .experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .experience-card{padding:22px 0;border-top:1px solid var(--rule-soft)}
+  .experience-card .where{font-family:var(--sans);font-size:.88rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule-soft)}
+  .skills-grid article{padding:24px;border-right:1px solid var(--rule-soft)}
+  .skills-grid article:last-child{border-right:0}
+  .skills-grid h4{font-family:var(--serif);font-size:1.32rem;line-height:1.25;margin:0 0 16px}
+  .skills-grid ul{list-style:none;margin:0;padding:0}
+  .skills-grid li{padding:10px 0;border-top:1px solid var(--rule-soft);color:var(--ink-2);line-height:1.5}
+  .skills-grid li:first-child{border-top:0;padding-top:0}
+  .skills-grid b{color:var(--ink)}
+  .portfolio-contact{margin-top:32px;border:1px solid var(--rule-soft);border-top:3px solid var(--accent);background:var(--accent-soft);padding:24px}
+  .portfolio-contact h3{font-family:var(--serif);font-size:1.5rem;margin:0 0 9px}
+  .portfolio-contact p{color:var(--ink-2);line-height:1.65;margin:0;max-width:var(--measure)}
+  .portfolio-contact a{font-weight:700;text-decoration-color:var(--accent)}
+  .card.profile-card{border:1px solid var(--rule-soft);border-top:3px solid var(--accent);padding:20px;background:var(--accent-soft)}
+  .card.profile-card .thumb{background:linear-gradient(135deg,#5b2333,#b3231b)}
+  .card.profile-card h3 a{text-decoration:none}
+  .card.profile-card h3 a:hover{color:var(--accent)}
+  .card.profile-card .open-link{text-decoration:none;display:inline-flex;align-items:center}
+  @media (max-width:900px){
+    .portfolio{scroll-margin-top:64px}
+    .portfolio-lead,.project-grid,.experience-grid{grid-template-columns:1fr}
+    .portfolio-path,.skills-grid{grid-template-columns:1fr}
+    .portfolio-path article,.skills-grid article{border-right:0;border-bottom:1px solid var(--rule-soft)}
+    .portfolio-path article:last-child,.skills-grid article:last-child{border-bottom:0}
+  }
+  @media (max-width:560px){
+    .project-card,.portfolio-facts,.portfolio-contact{padding:20px 18px}
+    .project-tools .chip{flex:1 1 42%}
+  }
+  @media print{
+    .portfolio-lead,.project-grid,.experience-grid,.portfolio-path,.skills-grid{grid-template-columns:1fr}
+    .project-tools,.portfolio-count{display:none!important}
+    .project-card{break-inside:avoid}
+    .project-card[hidden]{display:flex!important}
+    .project-card details:not([open]) .project-detail{display:block!important}
+    .project-card summary{color:#000}
+  }
+
+
+  /* presentazione professionale per aziende */
+  .professional-band,.portfolio-subhead,.project-card{scroll-margin-top:96px}
+  @media (max-width:900px){.professional-band,.portfolio-subhead,.project-card{scroll-margin-top:64px}}
+  .professional-band{border:1px solid var(--rule-soft);border-top:3px solid var(--accent);background:var(--accent-soft);padding:clamp(22px,3.5vw,34px);margin:26px 0 4px}
+  .professional-band h2{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.12;margin:0 0 12px;font-weight:900}
+  .professional-band h2 span{color:var(--accent)}
+  .professional-band>p{color:var(--ink-2);line-height:1.68;margin:0 0 20px;max-width:var(--measure)}
+  .company-path{list-style:none;counter-reset:company-step;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding:0;font-family:var(--sans);font-size:.88rem;font-weight:700}
+  .company-path li{counter-increment:company-step;display:flex;align-items:center;gap:8px}
+  .company-path li::before{content:counter(company-step);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:.78rem}
+  .company-path li:not(:last-child)::after{content:"→";color:var(--accent);margin-left:2px}
+  .company-path a{text-decoration-color:var(--accent);padding:8px 0;min-height:40px;display:inline-flex;align-items:center}
+  .company-path a:hover{color:var(--accent)}
+  .professional-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .professional-actions a.primary{background:var(--accent);color:#fff;text-decoration:none;font-family:var(--sans);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.84rem;padding:14px 20px;min-height:48px;display:inline-flex;align-items:center}
+  .professional-actions a.primary:hover{background:var(--ink)}
+  .professional-actions a:not(.primary){font-family:var(--sans);font-weight:700;text-decoration-color:var(--accent);padding:12px 2px;min-height:48px;display:inline-flex;align-items:center}
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+  .service-card{padding:22px 0;border-top:1px solid var(--rule-soft);display:flex;flex-direction:column}
+  .service-card h4{font-family:var(--serif);font-size:1.35rem;line-height:1.25;margin:0 0 9px}
+  .service-card p{color:var(--ink-2);line-height:1.65;margin:0 0 12px}
+  .service-card .evidence{margin-top:auto;font-family:var(--sans);font-size:.86rem;font-weight:700}
+  .service-card .evidence span{color:var(--muted);font-weight:600}
+  .service-card .evidence a{text-decoration-color:var(--accent);padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+  .service-card .evidence a:hover{color:var(--accent)}
+  .portfolio-contact .professional-actions{margin-top:18px}
+  @media (max-width:900px){.services-grid{grid-template-columns:1fr}}
+  @media (max-width:560px){
+    .professional-band{padding:20px 18px}
+    .professional-actions a.primary{width:100%;justify-content:center}
+    .company-path{gap:8px 12px}
+  }
+  @media print{.professional-band{break-inside:avoid}.professional-actions{display:none!important}.services-grid{grid-template-columns:1fr}.service-card{break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -631,13 +751,32 @@
     <a href="#bertoni">Cultura</a>
     <a href="#metodo">Metodo e fonti</a>
     <a href="#relazione-trasparenza">Relazione e trasparenza</a>
+    <a href="#portfolio">Portfolio</a>
     <a href="#biografia" class="bio">Biografia</a>
   </div>
 </nav>
 
 <main class="wrap" id="contenuto">
 
-  <div class="ticker"><b>Aggiornamenti</b><span><a href="#relazione-trasparenza">Verifica completa dei 26 dossier, 15 dicembre 2026: correzioni e punti incerti dichiarati nella Relazione e trasparenza</a> · <a href="#altre-pubblicazioni-miliani">Bibliografia completa di Martina Miliani 2018–2026: aggiunte le altre pubblicazioni 2018–2023, ultimo controllo 15 dicembre 2026 e aggiornamento settimanale solo con novità verificate</a> · <a href="#pubblicazioni-miliani">Pubblicazioni recenti 2024–2026: in evidenza il manuale Hoepli di Natural Language Processing (2025)</a> · <a href="#biografia-miliani">Biografia reale e verificata di Martina Miliani, con cronologia professionale e fonti primarie</a> · <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a> · <a href="#oriana-fallaci">Nuovi testi · Oriana Fallaci: giornalismo, interviste, opere e controversie</a> · <a href="#ludwig-meyer">Ludwig Meyer: psichiatria forense, imputabilità diminuita e rapporto tra perito e giudice</a> · <a href="#famiglia-bosco">Famiglia del bosco di Palmoli: giudici minorili, CTU e contro-perizia, istanza per il Natale</a> · <a href="#melania-rea">Reati di genere: il caso di Melania Rea</a> · <a href="#defraudazione">«Defraudazione»: perché non è un reato autonomo e quali fattispecie contano</a> · <a href="#de-gennaro">Caso De Gennaro: Riesame rinviato al 12 gennaio</a> · <a href="#detenzione-testimonianza">Detenzione e testimonianza degli imputati: la nuova guida</a> · <a href="#messaggero">Da Il Messaggero: la rassegna sui casi del sito</a></span></div>
+  <div class="ticker"><b>Aggiornamenti</b><span><a href="#portfolio">Beatrice, project worker e critica giornalistica: portfolio, sei progetti, ambiti di collaborazione e competenze</a> · <a href="#relazione-trasparenza">Verifica completa dei 26 dossier, 15 dicembre 2026: correzioni e punti incerti dichiarati nella Relazione e trasparenza</a> · <a href="#altre-pubblicazioni-miliani">Bibliografia completa di Martina Miliani 2018–2026: aggiunte le altre pubblicazioni 2018–2023, ultimo controllo 15 dicembre 2026 e aggiornamento settimanale solo con novità verificate</a> · <a href="#pubblicazioni-miliani">Pubblicazioni recenti 2024–2026: in evidenza il manuale Hoepli di Natural Language Processing (2025)</a> · <a href="#biografia-miliani">Biografia reale e verificata di Martina Miliani, con cronologia professionale e fonti primarie</a> · <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a> · <a href="#oriana-fallaci">Nuovi testi · Oriana Fallaci: giornalismo, interviste, opere e controversie</a> · <a href="#ludwig-meyer">Ludwig Meyer: psichiatria forense, imputabilità diminuita e rapporto tra perito e giudice</a> · <a href="#famiglia-bosco">Famiglia del bosco di Palmoli: giudici minorili, CTU e contro-perizia, istanza per il Natale</a> · <a href="#melania-rea">Reati di genere: il caso di Melania Rea</a> · <a href="#defraudazione">«Defraudazione»: perché non è un reato autonomo e quali fattispecie contano</a> · <a href="#de-gennaro">Caso De Gennaro: Riesame rinviato al 12 gennaio</a> · <a href="#detenzione-testimonianza">Detenzione e testimonianza degli imputati: la nuova guida</a> · <a href="#messaggero">Da Il Messaggero: la rassegna sui casi del sito</a></span></div>
+
+  <!-- PRESENTAZIONE PROFESSIONALE -->
+  <section class="professional-band" id="presentazione-professionale" aria-labelledby="presentazione-title">
+    <p class="kicker">Profilo professionale</p>
+    <h2 id="presentazione-title">Beatrice — <span>project worker e critica giornalistica</span></h2>
+    <p>Questo sito presenta il lavoro di Beatrice a chi cerca competenze in <strong>Digital Humanities, ricerca e verifica delle fonti, progettazione culturale ed editoriale, archivi digitali, NLP e analisi dei testi, serious games e narrazione interattiva</strong>. I dossier giornalistici e i progetti del portfolio sono le evidenze concrete del metodo: fonti citate, distinzione tra fatti e ipotesi, contenuti organizzati per essere letti, cercati e riutilizzati.</p>
+    <ol class="company-path" aria-label="Percorso di lettura per un’azienda">
+      <li><a href="#biografia">Profilo</a></li>
+      <li><a href="#portfolio">Portfolio e progetti</a></li>
+      <li><a href="#metodo">Metodo e fonti</a></li>
+      <li><a href="#indice">Dossier selezionati</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ol>
+    <div class="professional-actions">
+      <a class="primary" href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Proponi una collaborazione</a>
+      <a href="#ambiti-collaborazione">Cosa posso fare per un’azienda →</a>
+    </div>
+  </section>
 
   <!-- HERO -->
   <div class="hero" id="in-evidenza">
@@ -717,6 +856,7 @@
         <li><a href="#bertoni">Clotilde Bertoni: Dreyfus</a></li>
         <li><a href="#oriana-fallaci">Oriana Fallaci: interviste e controversie</a></li>
         <li><a href="#nlp-miliani">NLP, Martina Miliani e interviste</a></li>
+        <li><a href="#portfolio">Portfolio di Beatrice: progetti e competenze</a></li>
       </ul>
     </article>
   </div>
@@ -781,7 +921,7 @@
 
   <!-- ARTICLES -->
   <section class="block" id="articoli">
-    <div class="sec-head"><h2>Archivio dei dossier</h2><p>Cerca per nome, tema o parola chiave</p></div>
+    <div class="sec-head"><h2>Archivio dei dossier</h2><p>26 dossier ricercabili, più la sezione di profilo Portfolio</p></div>
     <div class="tools" id="filters" role="group" aria-label="Filtra per sezione"></div>
     <p class="archive-count" id="archiveCount" aria-live="polite"></p>
     <div class="grid" id="articleGrid"></div>
@@ -834,6 +974,7 @@
           <li><a href="#beninati">Elena Beninati</a><span class="status-pill">Articoli</span><small>Mediterraneo, diritti e documentario.</small></li>
           <li><a href="#berlinguer">Enrico Berlinguer</a><span class="status-pill">Ricerca</span><small>Politica, carica e ipotesi sul caso di Sofia.</small></li>
           <li><a href="#moro">Rocco Chinnici e Aldo Moro</a><span class="status-pill">Ricerca</span><small>Fatti accertati, contatti riferiti e giornalismo antimafia.</small></li>
+          <li><a href="#portfolio">Portfolio di Beatrice: progetti e competenze</a><span class="status-pill">Profilo</span><small>Digital Humanities, filologia, sei progetti, esperienze e competenze. È una sezione di profilo collegata alla biografia, non un dossier: il conteggio resta di 26 dossier giornalistici.</small></li>
           <li><a href="#relazione-trasparenza">Relazione e trasparenza</a><span class="status-pill">Trasparenza</span><small>Dove, quando e perché è nato questo sito, quale intelligenza artificiale è stata usata e con quali limiti.</small></li>
         </ul>
       </div>
@@ -856,6 +997,8 @@
           <li><b>2025</b><span>Introdotto il reato autonomo di femminicidio, in vigore dal 17 dicembre.</span></li>
           <li><b>2025–2026</b><span><a href="#famiglia-bosco">Famiglia del bosco di Palmoli</a>: collocamento dei tre minori a Vasto, CTU contestata dai consulenti di parte, rientro graduale e istanza per il Natale 2026.</span></li>
           <li><b>2026</b><span><a href="#nuovi-casi">Cuffaro, Galvagno, Amata, Iacolino, Armao</a> e nuovi sviluppi su De Gennaro e Garlasco.</span></li>
+          <li><b>Ottobre 2026</b><span>Beatrice ospite a “Radio Genio Costantini” per progetti creativi, culturali e di innovazione umanistica: <a href="#portfolio">portfolio, esperienze e competenze</a>.</span></li>
+          <li><b>15 dicembre 2026</b><span>Il <a href="#portfolio">portfolio di Beatrice</a> viene integrato nel sito come sezione di profilo, senza modificare il conteggio dei 26 dossier.</span></li>
           <li><b>2027</b><span>Attese udienze chiave: Riesame De Gennaro il 12 gennaio, Amata il 13 gennaio, Sempio il 25 febbraio.</span></li>
         </ol>
         <p class="sources">La cronologia è selettiva e rimanda alle schede complete. Le date future indicano udienze fissate secondo le fonti citate, non esiti previsti.</p>
@@ -2239,7 +2382,8 @@
 
     <dl class="report-facts meyer-facts">
       <div><dt>Nome e date</dt><dd><b>Ludwig Meyer</b>, Bielefeld 27 dicembre 1827 – Gottinga 8 febbraio 1900.</dd></div>
-      <div><dt>Formazione</dt><dd>Medicina e filosofia a Bonn; studi a Würzburg e Berlino; dottorato a Berlino nel 1852; assistente alla Charité; medico a Schwetz; abilitazione a Berlino nel 1858.</dd></div>
+      <div><dt>Ruolo</dt><dd>Project worker e critica giornalistica</dd></div>
+          <div><dt>Formazione</dt><dd>Medicina e filosofia a Bonn; studi a Würzburg e Berlino; dottorato a Berlino nel 1852; assistente alla Charité; medico a Schwetz; abilitazione a Berlino nel 1858.</dd></div>
       <div><dt>Amburgo</dt><dd>Responsabile del reparto psichiatrico dell’ospedale St. Georg dal 1859; direttore della nuova struttura di Friedrichsberg dal 1864; introduzione del <em>no-restraint</em>.</dd></div>
       <div><dt>Gottinga</dt><dd>Dal 1866 professore ordinario di psichiatria e direttore dell’istituto psichiatrico universitario; insegnamento clinico e corsi regolari di psichiatria forense per giuristi.</dd></div>
       <div><dt>Opere e rivista</dt><dd><em>Das No-restraint und die deutsche Psychiatrie</em> (1863); cofondatore con Wilhelm Griesinger e Carl Westphal dell’<em>Archiv für Psychiatrie und Nervenkrankheiten</em>, fondato nel 1867 e pubblicato dal 1868; <em>Studien zur forensischen Psychiatrie, speziell zur geminderten Zurechnungsfähigkeit</em> (1870).</dd></div>
@@ -2835,6 +2979,294 @@
     </div>
   </section>
 
+  <!-- PORTFOLIO DI BEATRICE -->
+  <section class="block portfolio" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="sec-head"><h2 id="portfolio-title">Portfolio · Progetti e competenze</h2><p>Profilo, formazione, progetti ed esperienze di Beatrice</p></div>
+
+    <div class="portfolio-lead">
+      <div>
+        <p class="dossier-intro"><strong>Beatrice — project worker e critica giornalistica.</strong> Il suo portfolio unisce <strong>Digital Humanities, filologia, progettazione culturale e teatrale e impegno socio-educativo</strong>. Arte, cultura, letteratura e teatro immaginativo ed educativo dialogano con filologia classica e critica letteraria, metodologie computazionali, archivi digitali, serious games e narrazioni interattive, in una prospettiva attenta all’etica pubblica e ai contesti socio-educativi.</p>
+        <p>È lo stesso sguardo che attraversa questo archivio: la <a href="#biografia">biografia approvata</a> racconta la formazione in Beni culturali e le passioni per psichiatria forense, letteratura, giornalismo e narrativa contemporanea; il portfolio mostra gli strumenti con cui testi, dati e storie possono essere studiati, organizzati e resi accessibili. Per i riferimenti culturali e scientifici, vedi <a href="#bertoni">Clotilde Bertoni</a>, <a href="#oriana-fallaci">Oriana Fallaci</a> e <a href="#nlp-miliani">Natural Language Processing e interviste</a>.</p>
+        <div class="portfolio-links" aria-label="Collegamenti dal portfolio">
+          <a href="#biografia">Foto e biografia →</a>
+          <a href="#nlp-miliani">NLP e Martina Miliani →</a>
+          <a href="#bertoni">Letteratura e giornalismo →</a>
+          <a href="#oriana-fallaci">Oriana Fallaci →</a>
+        </div>
+      </div>
+      <aside class="portfolio-facts" aria-labelledby="portfolio-facts-title">
+        <h3 id="portfolio-facts-title">In breve</h3>
+        <dl>
+          <div><dt>Ruolo</dt><dd>Project worker e critica giornalistica</dd></div>
+          <div><dt>Ambiti</dt><dd>Digital Humanities, filologia digitale, archivi, serious games e progettazione culturale</dd></div>
+          <div><dt>Metodi</dt><dd>Edizioni TEI-XML, stilometria, NLP, analisi dei dati e narrazione interattiva</dd></div>
+          <div><dt>Pratica</dt><dd>Teatro immaginativo ed educativo, archivistica e progettualità socio-educativa</dd></div>
+          <div><dt>Contatti</dt><dd>Solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="portfolio-subhead" id="ambiti-collaborazione"><h3>Cosa posso fare per un’azienda</h3><p>Ambiti di collaborazione, con evidenze in questo sito</p></div>
+    <p class="dossier-intro">Beatrice lavora come <strong>project worker e critica giornalistica</strong> all’incrocio tra ricerca, contenuti e tecnologie umanistiche. Gli ambiti seguenti descrivono attività concrete già documentate dai progetti e dai dossier di questo sito, senza promesse su disponibilità, tariffe o forme contrattuali, da definire caso per caso.</p>
+    <div class="services-grid">
+      <article class="service-card">
+        <h4>Ideazione e coordinamento di progetti culturali, editoriali e digitali</h4>
+        <p>Definizione di concept, struttura dei contenuti, fasi di lavoro e criteri di verifica per progetti che uniscono ricerca, narrazione e strumenti digitali.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#progetto-archivio-sintomo">Archivio Sintomo</a> · <a href="#progetto-manzoni-404">Manzoni 404</a> · <a href="#relazione-trasparenza">Relazione e trasparenza</a></p>
+      </article>
+      <article class="service-card">
+        <h4>Ricerca documentale e dossier</h4>
+        <p>Raccolta, selezione e organizzazione di fonti pubbliche in schede leggibili, con cronologie, stati di avanzamento e collegamenti interni.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#indice">Indice dei casi</a> · <a href="#articoli">Archivio dei 26 dossier</a></p>
+      </article>
+      <article class="service-card">
+        <h4>Critica giornalistica e analisi dei media</h4>
+        <p>Lettura critica di interviste, narrazioni e coperture giornalistiche: forme, montaggio, retorica, responsabilità e rapporto tra letteratura e stampa.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#oriana-fallaci">Oriana Fallaci</a> · <a href="#bertoni">Clotilde Bertoni</a> · <a href="#messaggero">Rassegna Il Messaggero</a></p>
+      </article>
+      <article class="service-card">
+        <h4>Verifica delle fonti e fact-checking editoriale</h4>
+        <p>Controllo di nomi, date, citazioni e stati processuali; distinzione tra fatti accertati, accuse, difese e ipotesi; segnalazione trasparente dei punti incerti.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#metodo">Metodo, fonti e garanzie</a> · <a href="#progetto-the-bluff">The Bluff</a></p>
+      </article>
+      <article class="service-card">
+        <h4>Progettazione di archivi e contenuti digitali</h4>
+        <p>Modellazione di metadati, catalogazione, filtri di ricerca ed esportazione di dati aperti per archivi culturali, museali ed editoriali consultabili sul web.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#progetto-archivio-numismatico">Archivio numismatico digitale</a> · <a href="#progetto-luzi">Edizione digitale di Mario Luzi</a></p>
+      </article>
+      <article class="service-card">
+        <h4>Analisi testuale, NLP e stilometria</h4>
+        <p>Classificazione e analisi semantica di corpora, codifica TEI-XML, stilometria quantitativa e pipeline riproducibili per studiare testi e interviste.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#progetto-classificatore-nlp">Classificatore testuale AI/NLP</a> · <a href="#nlp-miliani">NLP e interviste</a></p>
+      </article>
+      <article class="service-card">
+        <h4>Serious games educativi e storytelling interattivo</h4>
+        <p>Game design document, regole, meccaniche cooperative e narrative ramificate per educazione civica, lettura critica e data journalism.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#progetto-the-bluff">The Bluff</a> · <a href="#progetto-manzoni-404">Manzoni 404</a> · <a href="#progetto-archivio-sintomo">Archivio Sintomo</a></p>
+      </article>
+      <article class="service-card">
+        <h4>Laboratori, scrittura teatrale ed educativa</h4>
+        <p>Drammaturgia, dialoghi e laboratori espressivi come strumenti di ascolto, rielaborazione creativa e progettazione socio-educativa.</p>
+        <p class="evidence"><span>Evidenze:</span> <a href="#portfolio-esperienze">Esperienze e impegno civico</a> · <a href="#biografia">Profilo</a></p>
+      </article>
+    </div>
+
+    <div class="portfolio-subhead"><h3>Percorso e ricerca</h3><p>Formazioni complementari, senza inventare titoli o date</p></div>
+    <div class="portfolio-path">
+      <article>
+        <p class="label">Formazione</p>
+        <h4>Beni culturali</h4>
+        <p>Beatrice è laureata in <strong>Beni culturali, indirizzo storico-archeologico</strong>: una base storica e materiale che si riflette nell’attenzione per archivi, catalogazione, reperti e conservazione della memoria documentaria.</p>
+        <p>Questa formazione dialoga con gli interessi per psichiatria forense, letteratura, giornalismo e narrativa contemporanea dichiarati nella <a href="#biografia">biografia</a>.</p>
+      </article>
+      <article>
+        <p class="label">Percorso complementare</p>
+        <h4>Informatica Umanistica e Digital Humanities</h4>
+        <p>Un percorso in <strong>Informatica Umanistica / Digital Humanities</strong> dedicato all’applicazione delle tecnologie digitali allo studio, alla conservazione e alla valorizzazione del patrimonio letterario, storico e documentario.</p>
+        <ul>
+          <li>Filologia classica e tardoantica</li>
+          <li>Epigrafia</li>
+          <li>Linguaggi delle reti digitali</li>
+          <li>Analisi intelligente dei dati</li>
+          <li>Critico-genetica</li>
+          <li>Stilometria quantitativa</li>
+        </ul>
+      </article>
+      <article>
+        <p class="label">Studi e prova finale</p>
+        <h4>Maturità classica e ricerca interdisciplinare</h4>
+        <p>La formazione secondaria è il <strong>diploma di maturità classica</strong>, radice dell’interesse per lingue, testi e tradizione letteraria.</p>
+        <p>La ricerca e prova finale interdisciplinare integra <strong>critica letteraria, etica pubblica e analisi computazionale dei testi</strong>, esplorando come strumenti quantitativi e semantici — NLP e stilometria — possano illuminare tensioni civili e morali nella produzione testuale.</p>
+      </article>
+    </div>
+
+    <div class="portfolio-subhead"><h3>Sei progetti</h3><p>Schede filtrabili ed espandibili</p></div>
+    <div class="project-tools" role="group" aria-label="Filtra i progetti del portfolio">
+      <button class="chip" type="button" data-project-filter="all" aria-pressed="true">Tutti (6)</button>
+      <button class="chip" type="button" data-project-filter="dh" aria-pressed="false">Digital Humanities &amp; Filologia (2)</button>
+      <button class="chip" type="button" data-project-filter="games" aria-pressed="false">Serious Games &amp; Narrativa (3)</button>
+      <button class="chip" type="button" data-project-filter="archivi" aria-pressed="false">Archivi &amp; Web (1)</button>
+    </div>
+    <p class="portfolio-count" id="portfolioCount" aria-live="polite">6 progetti mostrati.</p>
+
+    <div class="project-grid" id="projectGrid">
+      <article class="project-card" id="progetto-luzi" data-project-cat="dh">
+        <p class="label">Digital Humanities &amp; Filologia</p>
+        <h4>Edizione critico-genetica digitale di Mario Luzi</h4>
+        <p class="subtitle">TEI-XML, Linked Open Data &amp; EVT</p>
+        <p>Prototipo di edizione digitale con codifica filologica in Oxygen XML / TEI-XML, collegamento semantico a Wikidata e VIAF e pubblicazione su Netlify e GitHub Pages.</p>
+        <ul class="project-tags" aria-label="Strumenti del progetto Luzi"><li>TEI-XML</li><li>Oxygen XML</li><li>EVT</li><li>Wikidata / VIAF</li><li>Netlify</li><li>GitHub Pages</li></ul>
+        <details>
+          <summary>Scheda dettagliata</summary>
+          <div class="project-detail">
+            <h5>Progetto</h5>
+            <p>Progettazione e sviluppo di un prototipo di edizione critico-genetica digitale dedicata all’opera di Mario Luzi. Il lavoro ricostruisce stratificazioni testuali e varianti d’autore attraverso una marcatura semantica conforme agli standard internazionali della Text Encoding Initiative.</p>
+            <h5>Metodologia e obiettivi</h5>
+            <p>Codifica strutturale e apparato critico in Oxygen XML Editor secondo lo schema TEI P5; arricchimento semantico delle entità nominate tramite identificativi persistenti Wikidata e VIAF; visualizzazione interattiva mediante EVT (Edition Visualization Technology), con pubblicazione su Netlify e GitHub Pages.</p>
+            <div class="portfolio-links"><a href="#bertoni">Letteratura, stampa e critica →</a></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="project-card" id="progetto-archivio-numismatico" data-project-cat="archivi">
+        <p class="label">Archivi &amp; Web</p>
+        <h4>Archivio numismatico digitale</h4>
+        <p class="subtitle">Catalogazione e web application interattiva</p>
+        <p>Applicazione web per catalogare monete greche, romane e siceliote, con dati pondometrici, filtri avanzati ed esportazione in CSV e JSON.</p>
+        <ul class="project-tags" aria-label="Strumenti dell’archivio numismatico"><li>HTML5 / CSS3</li><li>JavaScript</li><li>Catalogazione</li><li>Dati pondometrici</li><li>Export CSV/JSON</li></ul>
+        <details>
+          <summary>Scheda dettagliata</summary>
+          <div class="project-detail">
+            <h5>Progetto</h5>
+            <p>Applicazione web per schedatura, ricerca e studio di reperti numismatici di area greca, romana e siceliota. L’interfaccia unisce il rigore descrittivo del catalogo museale alla rapidità della consultazione digitale.</p>
+            <h5>Metodologia e obiettivi</h5>
+            <p>Modellazione dei metadati storici, iconografici e pondometrici — peso, diametro, asse di conio, zecca e autorità emittente — con motore di ricerca a filtri combinati ed esportazione dei dataset in formati aperti CSV e JSON per il riuso scientifico.</p>
+            <div class="portfolio-links"><a href="#biografia">Formazione storico-archeologica →</a></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="project-card" id="progetto-the-bluff" data-project-cat="games">
+        <p class="label">Serious Games &amp; Narrativa</p>
+        <h4>“The Bluff” – Educational Board Game</h4>
+        <p class="subtitle">Serious game e progettazione ludico-educativa</p>
+        <p>Gioco da tavolo educativo co-progettato con Giulia Ferruggia, completo di regolamento, matrice di risoluzione delle sfide e documentazione progettuale.</p>
+        <ul class="project-tags" aria-label="Strumenti e temi di The Bluff"><li>Serious Games</li><li>Game Design</li><li>Co-design</li><li>Educazione civica</li><li>Canva</li></ul>
+        <details>
+          <summary>Scheda dettagliata</summary>
+          <div class="project-detail">
+            <h5>Progetto</h5>
+            <p>Gioco da tavolo educativo ideato e co-progettato con Giulia Ferruggia per stimolare pensiero critico, verifica delle fonti, capacità argomentativa e riconoscimento delle strategie retoriche, attraverso dinamiche cooperative e competitive.</p>
+            <h5>Metodologia e obiettivi</h5>
+            <p>Sviluppo completo del Game Design Document (GDD), bilanciamento delle meccaniche, redazione del regolamento ufficiale, creazione della matrice di risoluzione delle sfide e progettazione grafica di plancia e carte.</p>
+            <div class="portfolio-links"><a href="#metodo">Metodo, fonti e garanzie →</a></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="project-card" id="progetto-manzoni-404" data-project-cat="games">
+        <p class="label">Serious Games &amp; Narrativa</p>
+        <h4>“Manzoni 404”</h4>
+        <p class="subtitle">E-book interattivo e mystery digitale (12+)</p>
+        <p>Concept di e-book interattivo e mystery digitale per lettori dai 12 anni, ispirato all’opera di Alessandro Manzoni.</p>
+        <ul class="project-tags" aria-label="Strumenti e temi di Manzoni 404"><li>Narrativa interattiva</li><li>E-book concept</li><li>Letteratura italiana</li><li>Target 12+</li><li>Storytelling</li></ul>
+        <details>
+          <summary>Scheda dettagliata</summary>
+          <div class="project-detail">
+            <h5>Progetto</h5>
+            <p>Concept editoriale e narrativo per giovani lettori che reinterpreta l’universo letterario e storico di Alessandro Manzoni in chiave di mystery digitale ed esplorazione testuale.</p>
+            <h5>Metodologia e obiettivi</h5>
+            <p>Narrazione ramificata in cui il lettore indaga su lacune documentarie, codici e indizi intertestuali — un “Errore 404” nella memoria letteraria — trasformando la lettura critica in esperienza attiva di scoperta filologica e storica.</p>
+            <div class="portfolio-links"><a href="#bertoni">Letteratura e giornalismo →</a></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="project-card" id="progetto-archivio-sintomo" data-project-cat="games">
+        <p class="label">Serious Games &amp; Narrativa</p>
+        <h4>“Archivio Sintomo” &amp; “Serie &amp; Sintomo”</h4>
+        <p class="subtitle">Serial data games e giornalismo d’inchiesta</p>
+        <p>Serial data games che intrecciano giornalismo d’inchiesta, educazione civica e meccaniche narrative predittive e interpretative.</p>
+        <ul class="project-tags" aria-label="Strumenti e temi di Archivio Sintomo"><li>Data games</li><li>Giornalismo d’inchiesta</li><li>Educazione civica</li><li>Meccaniche predittive</li></ul>
+        <details>
+          <summary>Scheda dettagliata</summary>
+          <div class="project-detail">
+            <h5>Progetto</h5>
+            <p>Format di esperienze ludico-narrative a episodi che fondono data journalism, approfondimento civico e analisi dei fenomeni sociali contemporanei.</p>
+            <h5>Metodologia e obiettivi</h5>
+            <p>Integrazione di dataset e fonti d’inchiesta in architetture narrative episodiche; meccaniche predittive e interpretative che invitano a formulare ipotesi basate sui dati e a riflettere sull’etica dell’informazione, distinguendo evidenze, interpretazioni e responsabilità.</p>
+            <div class="portfolio-links"><a href="#articoli">Archivio dei dossier →</a><a href="#oriana-fallaci">Giornalismo e interviste →</a><a href="#metodo">Etica e metodo →</a></div>
+          </div>
+        </details>
+      </article>
+
+      <article class="project-card" id="progetto-classificatore-nlp" data-project-cat="dh">
+        <p class="label">Digital Humanities &amp; Filologia</p>
+        <h4>Classificatore testuale AI &amp; NLP pipeline</h4>
+        <p class="subtitle">BERT quantizzato INT8, ONNX &amp; FastAPI</p>
+        <p>Pipeline di analisi testuale con modello BERT quantizzato INT8 in PyTorch e Hugging Face Transformers, esportato in ONNX ed esposto tramite FastAPI.</p>
+        <ul class="project-tags" aria-label="Strumenti del classificatore NLP"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>BERT INT8</li><li>ONNX</li><li>FastAPI</li></ul>
+        <details>
+          <summary>Scheda dettagliata</summary>
+          <div class="project-detail">
+            <h5>Progetto</h5>
+            <p>Pipeline end-to-end di Natural Language Processing per classificazione automatica e analisi semantica di corpora testuali, con attenzione a efficienza computazionale e riproducibilità.</p>
+            <h5>Metodologia e obiettivi</h5>
+            <p>Fine-tuning di un modello BERT con PyTorch e Hugging Face Transformers; ottimizzazione e quantizzazione dinamica a 8 bit (INT8) in formato ONNX per ridurre la latenza di inferenza; esposizione tramite microservizio RESTful sviluppato con FastAPI.</p>
+            <div class="portfolio-links"><a href="#nlp-miliani">NLP, interviste e studi di Martina Miliani →</a></div>
+          </div>
+        </details>
+      </article>
+    </div>
+
+    <div class="portfolio-subhead" id="portfolio-esperienze"><h3>Esperienze e impegno civico</h3><p>Archivi, teatro, educazione e divulgazione</p></div>
+    <div class="experience-grid">
+      <article class="experience-card">
+        <p class="label">Archivistica</p>
+        <h4>Tirocinio curriculare d’archivio</h4>
+        <p class="where">Centro Studi Gaetano Basile</p>
+        <p>Catalogazione sistematica e riordino di documentazione cartacea storica e culturale, con digitalizzazione e centralizzazione dei registri di corrispondenza per garantirne conservazione e consultabilità.</p>
+      </article>
+      <article class="experience-card">
+        <p class="label">Arti sceniche e drammaturgia</p>
+        <h4>Teatro immaginativo ed educativo</h4>
+        <p class="where">Scrittura scenica e laboratori espressivi</p>
+        <p>Pratica continuativa di drammaturgia, scrittura di sceneggiature, elaborazione di dialoghi teatrali e conduzione di laboratori espressivi come spazio di crescita collettiva, ascolto e rielaborazione creativa.</p>
+      </article>
+      <article class="experience-card">
+        <p class="label">Impegno sociale ed etica</p>
+        <h4>Progettualità socio-educativa ed etica pubblica</h4>
+        <p class="where">Tutela e cittadinanza attiva</p>
+        <p>Interesse e orientamento progettuale verso centri socio-educativi, comunità educative e iniziative dedicate alla tutela dei minori e dei giovani adulti, accompagnati dalla riflessione sull’etica pubblica e istituzionale.</p>
+      </article>
+      <article class="experience-card">
+        <p class="label">Ottobre 2026 · Divulgazione</p>
+        <h4>Ospite a “Radio Genio Costantini”</h4>
+        <p class="where">Partecipazione culturale e dialogo radiofonico</p>
+        <p>Intervento come ospite nel programma radiofonico “Radio Genio Costantini”, nell’ottobre 2026, in una puntata dedicata alla presentazione di progetti creativi, culturali e di innovazione umanistica.</p>
+      </article>
+    </div>
+
+    <div class="portfolio-subhead"><h3>Competenze e strumenti</h3><p>Filologia, dati, sviluppo e scrittura</p></div>
+    <div class="skills-grid">
+      <article>
+        <h4>Filologia &amp; Digital Humanities</h4>
+        <ul>
+          <li><b>Codifica TEI-XML</b> — edizioni critiche</li>
+          <li><b>Oxygen XML Editor</b> — validazione e XSLT</li>
+          <li><b>EVT</b> — Edition Visualization Technology</li>
+          <li><b>Linked Open Data</b> — Wikidata, VIAF</li>
+          <li><b>Catalogazione archivistica</b> — riordino e inventari</li>
+        </ul>
+      </article>
+      <article>
+        <h4>Sviluppo, dati &amp; game design</h4>
+        <ul>
+          <li><b>Python &amp; NLP</b> — spaCy, NLTK, NetworkX</li>
+          <li><b>AI &amp; deep learning</b> — PyTorch, Transformers</li>
+          <li><b>Data engineering</b> — SQL, dbt</li>
+          <li><b>Sviluppo web</b> — HTML5, CSS3, JavaScript</li>
+          <li><b>Game dev &amp; deploy</b> — Unity (C#), GitHub, Netlify, Canva</li>
+        </ul>
+      </article>
+      <article>
+        <h4>Ricerca &amp; scrittura</h4>
+        <ul>
+          <li><b>Saggistica letteraria</b> — critica ed ermeneutica</li>
+          <li><b>Analisi stilometrica</b> — linguistica computazionale</li>
+          <li><b>Progettazione serious games</b> — game design educativo</li>
+          <li><b>Scrittura teatrale</b> — drammaturgia e dialoghi</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="portfolio-contact">
+      <h3>Proponi una collaborazione</h3>
+      <p>Per un’azienda o un’organizzazione interessata a progetti culturali, editoriali o digitali, ricerca documentale, critica giornalistica, verifica delle fonti, archivi digitali, analisi testuale/NLP, serious games o laboratori educativi, il primo contatto avviene esclusivamente tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>: sono pubbliche, quindi non inviare dati personali o documenti sensibili. Disponibilità e forme di collaborazione si definiscono caso per caso.</p>
+      <div class="professional-actions"><a class="primary" href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Proponi una collaborazione</a><a href="#ambiti-collaborazione">Rivedi gli ambiti di collaborazione →</a></div>
+    </div>
+  </section>
+
   <!-- PAGINE REDAZIONALI -->
   <section class="block" id="metodo">
     <div class="sec-head"><h2>Metodo, fonti e garanzie</h2><p>Come lavoriamo e come segnalare un errore</p></div>
@@ -2867,7 +3299,7 @@
         <ul>
           <li>I contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, un servizio di terzi soggetto alla propria informativa privacy; le Issues sono pubbliche, quindi non inviare dati personali o documenti sensibili.</li>
           <li>I collegamenti esterni rimandano a siti di terzi, soggetti alle rispettive informative privacy.</li>
-          <li>La biografia di Beatrice mostra solo il nome «Beatrice» e i dati da lei approvati per la pubblicazione; non sono pubblicati cognome, email, telefono, indirizzo o profili social.</li>
+          <li>La biografia e il <a href="#portfolio">portfolio</a> di Beatrice mostrano solo il nome «Beatrice» e i dati approvati per la pubblicazione; non sono pubblicati cognome, città o regione, università, nome della scuola, email, telefono, indirizzo o profili social.</li>
         </ul>
       </article>
       <article id="contatti">
@@ -2884,7 +3316,7 @@
   <section class="block" id="relazione-trasparenza" aria-labelledby="relazione-title">
     <div class="sec-head"><h2 id="relazione-title">Relazione e trasparenza</h2><p>Dove, quando, perché e con quale intelligenza artificiale</p></div>
     <p class="dossier-intro">Questa relazione spiega in modo verificabile come è nato «La Voce Quotidiana», dove si trova, quando è stato costruito e aggiornato, perché esiste e quale intelligenza artificiale è stata usata per realizzarlo. Serve a chi legge per distinguere il lavoro di ricerca e scrittura assistito dall’IA dalle decisioni, dalle richieste e dal controllo che restano umani.</p>
-    <p class="updated">Relazione redatta e aggiornata il 15 dicembre 2026 · Biografia reale approvata da Beatrice il 15 dicembre 2026 · Contatti solo tramite GitHub Issues</p>
+    <p class="updated">Relazione redatta e aggiornata il 15 dicembre 2026 · Biografia reale approvata da Beatrice il 15 dicembre 2026 · Portfolio integrato il 15 dicembre 2026 · Contatti solo tramite GitHub Issues</p>
 
     <div class="report-grid">
       <article>
@@ -2896,13 +3328,13 @@
       <article>
         <p class="label">Quando</p>
         <h3>Costruito e ampliato il 15 dicembre 2026</h3>
-        <p>Lo sviluppo è avvenuto in giornata, il <strong>15 dicembre 2026</strong>, attraverso richieste successive: impianto giornalistico, dossier su giustizia, mafia, corruzione e diritti, nuove schede sui casi, guide giuridiche, immagini editoriali, rassegna de <em>Il Messaggero</em>, biografia giudiziaria di Ludwig Meyer, testi su Oriana Fallaci, sezione su Natural Language Processing e interviste con biografia reale e verificata di Martina Miliani e bibliografia ragionata 2018–2026 (pubblicazioni recenti 2024–2026, manuale Hoepli 2025 e altre pubblicazioni 2018–2023), e rifinitura di articoli, CSS e lettura su telefono, tablet e desktop. Sempre il 15 dicembre 2026 Beatrice ha approvato la propria biografia reale, mostrando solo il nome «Beatrice», e ha scelto i contatti solo tramite GitHub Issues.</p>
+        <p>Lo sviluppo è avvenuto in giornata, il <strong>15 dicembre 2026</strong>, attraverso richieste successive: impianto giornalistico, dossier su giustizia, mafia, corruzione e diritti, nuove schede sui casi, guide giuridiche, immagini editoriali, rassegna de <em>Il Messaggero</em>, biografia giudiziaria di Ludwig Meyer, testi su Oriana Fallaci, sezione su Natural Language Processing e interviste con biografia reale e verificata di Martina Miliani e bibliografia ragionata 2018–2026 (pubblicazioni recenti 2024–2026, manuale Hoepli 2025 e altre pubblicazioni 2018–2023), rifinitura di articoli, CSS e lettura su telefono, tablet e desktop e integrazione del <a href="#portfolio">portfolio personale di Beatrice</a> come sezione di profilo. Sempre il 15 dicembre 2026 Beatrice ha approvato la propria biografia reale, mostrando solo il nome «Beatrice», ha chiesto di integrare il portfolio senza cognome e città e ha scelto i contatti solo tramite GitHub Issues.</p>
         <p>Le date interne ai dossier indicano invece i fatti e gli aggiornamenti delle singole vicende. Quando una data è futura, segnala un’udienza o un controllo atteso, non un esito previsto.</p>
       </article>
       <article>
         <p class="label">Perché</p>
         <h3>Su richiesta di Beatrice, per informarsi e tenere un archivio</h3>
-        <p>Il sito esiste perché Beatrice lo ha chiesto e lo ha fatto crescere caso dopo caso. La finalità è <strong>informativa e didattica</strong>: raccogliere in un unico archivio, curato da Beatrice, dossier leggibili che distinguano fatti accertati, accuse, difese, ipotesi investigative e opinioni attribuite.</p>
+        <p>Il sito esiste perché Beatrice lo ha chiesto e lo ha fatto crescere caso dopo caso. La finalità è <strong>informativa, didattica e professionale</strong>: raccogliere in un unico archivio, curato da Beatrice, dossier leggibili che distinguano fatti accertati, accuse, difese, ipotesi investigative e opinioni attribuite, e presentare a un’azienda la sua attività di <strong>project worker e critica giornalistica</strong> attraverso portfolio, progetti, metodo e dossier verificabili.</p>
         <p>«La Voce Quotidiana» è il <strong>titolo di questo archivio</strong>: non è una testata registrata. La <a href="#biografia">biografia di Beatrice</a> è il testo reale da lei approvato il 15 dicembre 2026, con il solo nome «Beatrice», senza cognome, università, città o regione, email o social.</p>
       </article>
       <article>
@@ -2918,8 +3350,9 @@
       <div><dt>Destinazione di pubblicazione</dt><dd>GitHub Pages, repository <a href="https://github.com/beatrice-www/beatrice-www" target="_blank" rel="noopener">beatrice-www/beatrice-www</a>, in sostituzione del template esistente; la pubblicazione avviene dopo questo aggiornamento.</dd></div>
       <div><dt>Data di sviluppo</dt><dd><b>15 dicembre 2026</b>, con ampliamenti e rifiniture nella stessa giornata.</dd></div>
       <div><dt>Biografia</dt><dd>Biografia reale approvata da Beatrice il <b>15 dicembre 2026</b>, con il solo nome «Beatrice».</dd></div>
+      <div><dt>Portfolio</dt><dd><a href="#portfolio">Portfolio · Progetti e competenze</a>, integrato il <b>15 dicembre 2026</b> come sezione di profilo: non è un nuovo dossier e il conteggio resta di <b>26 dossier giornalistici</b>.</dd></div>
       <div><dt>Contatti</dt><dd>Solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, che sono pubbliche.</dd></div>
-      <div><dt>Curatrice e finalità</dt><dd>Beatrice; archivio a scopo informativo e didattico, non testata registrata.</dd></div>
+      <div><dt>Curatrice e finalità</dt><dd>Beatrice, project worker e critica giornalistica; archivio a scopo informativo e didattico e presentazione professionale a un’azienda, non testata registrata.</dd></div>
       <div><dt>Intelligenza artificiale</dt><dd><b>Muse di Meta</b>, modello <b>Muse Spark</b>, usata per ricerca, sintesi, scrittura, organizzazione e codice.</dd></div>
       <div><dt>Controllo umano</dt><dd>Necessario prima della pubblicazione su GitHub e a ogni aggiornamento: verifica di fatti, nomi, date, fonti e diritti.</dd></div>
     </dl>
@@ -2958,7 +3391,7 @@
       <article>
         <h3>Privacy, biografia e contatti</h3>
         <p>La pagina è statica: non richiede account, non contiene moduli di invio e non raccoglie messaggi dei lettori. I contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, che sono pubbliche: non inviare dati personali o documenti sensibili.</p>
-        <p>La biografia reale è stata approvata da Beatrice il 15 dicembre 2026 e mostra solo il nome «Beatrice», senza cognome, università, città o regione, email o social. Il sito è destinato alla pubblicazione su GitHub nel repository beatrice-www/beatrice-www.</p>
+        <p>La biografia reale è stata approvata da Beatrice il 15 dicembre 2026 e mostra solo il nome «Beatrice», senza cognome, università, città o regione, email o social. La stessa scelta è stata applicata al portfolio integrato: niente cognome, città o regione, ateneo, nome della scuola, email o social; il collegamento esterno presente nel file del portfolio non è stato riutilizzato perché non conforme a questa scelta di riservatezza. Il sito è destinato alla pubblicazione su GitHub nel repository beatrice-www/beatrice-www.</p>
       </article>
     </div>
 
@@ -2972,6 +3405,11 @@
       </ol>
       <p class="sources">Il monitoraggio è un impegno di aggiornamento concordato con Beatrice: non sostituisce le fonti ufficiali o le decisioni dei giudici.</p>
       <div class="doc-note">
+        <h3>Integrazione del portfolio · 15 dicembre 2026</h3>
+        <p>Il portfolio personale fornito da Beatrice è stato integrato come sezione <a href="#portfolio">«Portfolio · Progetti e competenze»</a>, collegata a menu, ticker, percorsi di lettura, archivio ricercabile, indice, cronologia, biografia e footer. Contiene profilo professionale come project worker e critica giornalistica, ambiti di collaborazione per un’azienda collegati a progetti e dossier come evidenze, percorso e ricerca, sei progetti con schede filtrabili ed espandibili, esperienze e competenze, armonizzati con la biografia reale già approvata: laurea in Beni culturali con indirizzo storico-archeologico e percorso complementare in Informatica Umanistica / Digital Humanities, senza inventare titoli o date.</p>
+        <p>Scelta di privacy applicata all’integrazione: viene mostrato solo il nome Beatrice, senza cognome, città o regione, università o ateneo, nome della scuola, email o social; i contatti restano solo tramite GitHub Issues e il collegamento esterno del file originario non è stato inserito perché non conforme a questa scelta. Il portfolio è una sezione di profilo, non un dossier giornalistico: l’archivio continua a contare <strong>26 dossier</strong>.</p>
+      </div>
+      <div class="doc-note">
         <h3>Verifica completa dei contenuti · 15 dicembre 2026</h3>
         <p>Il 15 dicembre 2026 tutti i 26 dossier dell’archivio sono stati ricontrollati: nomi propri e grafie, date e cronologie, titoli, autori, editori, ISBN e DOI, stati processuali e presunzione di innocenza, distinzione tra fatti, accuse, difese e opinioni, numeri e definizioni sui femminicidi, riferimenti normativi, tutela dei minori, collegamenti esterni e ancore interne, conteggi e coerenza tra menu, indice, cronologia e archivio ricercabile.</p>
         <p>Correzioni apportate: eliminato il riferimento alla Pasquetta per il 18 aprile 2011 nel caso Melania Rea (la Pasqua del 2011 cadeva il 24 aprile); completato il nome di Giuseppe Geremia Lombardo nell’indice dei casi; riordinata la cronologia generale (voce Miliani 2017–2026 e udienze del gennaio–febbraio 2027) e la cronologia del dossier De Gennaro (27 novembre–1° dicembre, 2–3 dicembre e 3 dicembre 2026 in sequenza); ricontrollate le cronologie degli altri dossier senza altre inversioni; sostituito un collegamento non più raggiungibile sul parere del 2019 nel dossier Caleca con la sentenza del TAR Lazio che lo richiama; aggiornata questa relazione con le sezioni su Ludwig Meyer, Oriana Fallaci e Martina Miliani e con tutti i monitoraggi concordati. Restano dichiarate in pagina le lacune non verificabili sulle fonti primarie, per esempio alcuni dettagli della biografia di Martina Miliani e la citazione definitiva degli atti CLiC-it 2026.</p>
@@ -2980,7 +3418,7 @@
 
     <div class="case-note">
       <h3>In sintesi</h3>
-      <p>Questo sito è un archivio nato il 15 dicembre 2026 su richiesta di Beatrice, per finalità informative e didattiche, ed è destinato alla pubblicazione su GitHub nel repository beatrice-www/beatrice-www. È stato scritto e costruito con l’aiuto di Muse di Meta (modello Muse Spark) e non è una testata registrata. La biografia reale è stata approvata da Beatrice il 15 dicembre 2026, con il solo nome «Beatrice», e i contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. La trasparenza su origine, metodo e limiti dell’IA fa parte del progetto — tema approfondito, sul piano scientifico, nella sezione <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a>: chi legge deve sapere sempre chi ha chiesto, chi ha scritto e che cosa resta da verificare.</p>
+      <p>Questo sito è un archivio nato il 15 dicembre 2026 su richiesta di Beatrice, per finalità informative, didattiche e professionali — anche per presentare a un’azienda la sua attività di project worker e critica giornalistica — ed è destinato alla pubblicazione su GitHub nel repository beatrice-www/beatrice-www. È stato scritto e costruito con l’aiuto di Muse di Meta (modello Muse Spark) e non è una testata registrata. La biografia reale è stata approvata da Beatrice il 15 dicembre 2026, con il solo nome «Beatrice»; il <a href="#portfolio">portfolio</a> è stato integrato con la stessa scelta di riservatezza come sezione di profilo, senza modificare i 26 dossier, e i contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. La trasparenza su origine, metodo e limiti dell’IA fa parte del progetto — tema approfondito, sul piano scientifico, nella sezione <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a>: chi legge deve sapere sempre chi ha chiesto, chi ha scritto e che cosa resta da verificare.</p>
     </div>
   </section>
 
@@ -2996,17 +3434,20 @@
           <div><dt>Formazione</dt><dd>Laurea in Beni culturali, indirizzo storico-archeologico</dd></div>
           <div><dt>Interessi</dt><dd>Psichiatria forense, letteratura, giornalismo e narrativa contemporanea</dd></div>
           <div><dt>Autori di riferimento</dt><dd>Oriana Fallaci, Cesare Pavese, Montgomery e Louisa May Alcott</dd></div>
+          <div><dt>Portfolio</dt><dd><a href="#portfolio">Progetti e competenze</a></dd></div>
           <div><dt>Contatti</dt><dd><a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">GitHub Issues</a></dd></div>
         </dl>
       </div>
 
       <div class="bio-main">
         <h2>Beatrice</h2>
-        <p class="role">Beni culturali · Indirizzo storico-archeologico</p>
+        <p class="role">Project worker e critica giornalistica · Beni culturali e Digital Humanities</p>
         <p>Beatrice è laureata in Beni culturali, indirizzo storico-archeologico. È appassionata di psichiatria forense, letteratura e giornalismo, con un particolare interesse per la narrativa contemporanea. Tra i suoi autori di riferimento ci sono Oriana Fallaci, Cesare Pavese, Montgomery e Louisa May Alcott, autrice di <em>Piccole donne</em>. In questo archivio raccoglie dossier e approfondimenti costruiti su fonti pubbliche, distinguendo fatti accertati, ipotesi investigative e posizioni delle difese.</p>
-        <p class="bio-contact">Per segnalazioni e richieste di correzione è possibile usare le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
+        <p>Accanto alla laurea in Beni culturali, il suo percorso in Informatica Umanistica e Digital Humanities collega filologia classica e critica letteraria a metodologie computazionali, archivi digitali, serious games e narrazioni interattive. Nel <a href="#portfolio"><strong>portfolio</strong></a> sono raccolti sei progetti — dall’edizione digitale di Mario Luzi all’archivio numismatico, da “The Bluff”, “Manzoni 404” e “Archivio Sintomo” alla pipeline NLP — insieme a esperienze archivistiche, teatro immaginativo ed educativo, progettualità socio-educativa e competenze tecniche e di scrittura.</p>
+        <p>Come <strong>project worker e critica giornalistica</strong>, Beatrice mette queste competenze a disposizione di progetti culturali, editoriali e digitali: ricerca documentale e dossier, verifica delle fonti, analisi dei media, archivi e contenuti digitali, analisi testuale e NLP, serious games e narrazione interattiva. Gli <a href="#ambiti-collaborazione">ambiti di collaborazione</a> sono collegati a progetti e dossier già presenti in questo sito, così che metodo ed evidenze possano essere valutati direttamente.</p>
+        <p class="bio-contact">Per proporre una collaborazione, oppure per segnalazioni e richieste di correzione, è possibile usare le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
         <div class="tags" aria-label="Interessi">
-          <span>Psichiatria forense</span><span>Letteratura</span><span>Giornalismo</span><span>Narrativa contemporanea</span>
+          <span>Psichiatria forense</span><span>Letteratura</span><span>Giornalismo</span><span>Narrativa contemporanea</span><span>Project worker</span><span>Critica giornalistica</span><span>Digital Humanities</span><span>Filologia digitale</span><span>Serious games</span>
         </div>
       </div>
     </div>
@@ -3016,10 +3457,10 @@
 <section class="contact">
   <div class="wrap">
     <div>
-      <h2>Segnalazioni, correzioni e repliche</h2>
-      <p>Per segnalazioni e richieste di correzione è possibile usare le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
+      <h2>Proponi una collaborazione</h2>
+      <p>Per proporre una collaborazione come project worker e critica giornalistica, oppure per segnalazioni, correzioni e repliche, è possibile usare le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
     </div>
-    <a class="btn" href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Apri le GitHub Issues</a>
+    <a class="btn" href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Proponi una collaborazione</a>
   </div>
 </section>
 
@@ -3032,6 +3473,8 @@
     <a href="#ludwig-meyer">Ludwig Meyer</a>
     <a href="#oriana-fallaci">Oriana Fallaci</a>
     <a href="#nlp-miliani">NLP e Martina Miliani</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#biografia">Biografia</a>
     <a href="#correzioni">Correzioni e replica</a>
     <a href="#privacy">Privacy</a>
     <a href="#contatti">Contatti</a>
@@ -3370,9 +3813,12 @@
     return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   }
 
+  var PORTFOLIO_SEARCH = normalize('Beatrice project worker critica giornalistica azienda collaborazione servizi portfolio progetti competenze Digital Humanities filologia progettazione culturale teatrale impegno socio-educativo Beni culturali Informatica Umanistica maturita classica Mario Luzi TEI-XML Oxygen Wikidata VIAF EVT archivio numismatico monete greche romane siceliote The Bluff Giulia Ferruggia Manzoni 404 Archivio Sintomo Serie Sintomo data games giornalismo inchiesta classificatore testuale BERT NLP FastAPI Centro Studi Gaetano Basile teatro immaginativo Radio Genio Costantini Python spaCy PyTorch Unity');
   function render(){
     grid.innerHTML = '';
     var shown = 0;
+    var showPortfolio = (activeCat === 'Tutte' || activeCat === 'Cultura') &&
+      (!query || query.split(/\s+/).every(function(w){ return PORTFOLIO_SEARCH.indexOf(w) !== -1; }));
     ARTICLES.forEach(function(a, i){
       if (!a.body) return;
       if (activeCat !== 'Tutte' && a.cat !== activeCat) return;
@@ -3391,8 +3837,23 @@
       });
       grid.appendChild(card);
     });
-    document.getElementById('archiveCount').textContent = shown === 1 ? '1 dossier trovato.' : shown + ' dossier trovati.';
-    if (!shown){
+    if (showPortfolio){
+      var profileCard = document.createElement('article');
+      profileCard.className = 'card profile-card';
+      profileCard.innerHTML =
+        '<div class="thumb" aria-hidden="true"><small>Profilo</small><span>B</span></div>' +
+        '<p class="kicker">Portfolio · Sezione di profilo</p>' +
+        '<h3><a href="#portfolio">Beatrice: progetti e competenze</a></h3>' +
+        '<p>Project worker e critica giornalistica: Digital Humanities, filologia, sei progetti, ambiti di collaborazione, esperienze e competenze. Collegata alla biografia; non conteggiata tra i 26 dossier giornalistici.</p>' +
+        '<span class="meta"><span>Profilo di Beatrice</span><span>6 progetti</span></span>' +
+        '<a class="open-link" href="#portfolio">Apri il portfolio →</a>';
+      if (query && grid.firstChild) grid.insertBefore(profileCard, grid.firstChild);
+      else grid.appendChild(profileCard);
+    }
+    document.getElementById('archiveCount').textContent =
+      (shown === 1 ? '1 dossier trovato' : shown + ' dossier trovati') +
+      (showPortfolio ? ' · più la sezione di profilo Portfolio.' : '.');
+    if (!shown && !showPortfolio){
       var empty = document.createElement('p');
       empty.className = 'empty';
       empty.textContent = 'Nessun dossier corrisponde alla ricerca. Prova con un nome, un luogo o un tema diverso.';
@@ -3439,6 +3900,39 @@
     el.addEventListener('click', function(){ openArticle(Number(el.getAttribute('data-open'))); });
     el.addEventListener('keydown', function(e){
       if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openArticle(Number(el.getAttribute('data-open'))); }
+    });
+  });
+
+  /* portfolio project filters */
+  var projectButtons = document.querySelectorAll('[data-project-filter]');
+  var projectCards = document.querySelectorAll('[data-project-cat]');
+  var portfolioCount = document.getElementById('portfolioCount');
+  projectButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var filter = btn.getAttribute('data-project-filter');
+      var visible = 0;
+      projectButtons.forEach(function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      projectCards.forEach(function(card){
+        var show = filter === 'all' || card.getAttribute('data-project-cat') === filter;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      if (portfolioCount) portfolioCount.textContent = visible === 1 ? '1 progetto mostrato.' : visible + ' progetti mostrati.';
+    });
+  });
+  var printDetailsState = [];
+  window.addEventListener('beforeprint', function(){
+    printDetailsState = [];
+    document.querySelectorAll('.project-card details').forEach(function(d){
+      printDetailsState.push(d.open);
+      d.open = true;
+    });
+  });
+  window.addEventListener('afterprint', function(){
+    document.querySelectorAll('.project-card details').forEach(function(d, i){
+      d.open = !!printDetailsState[i];
     });
   });
 
