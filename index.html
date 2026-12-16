@@ -711,6 +711,40 @@
   }
   @media print{.professional-band{break-inside:avoid}.professional-actions{display:none!important}.services-grid{grid-template-columns:1fr}.service-card{break-inside:avoid}}
 
+  /* scheda scaricabile e contatti in tre percorsi */
+  .professional-actions a.download{border:2px solid var(--ink);color:var(--ink);background:var(--paper);text-decoration:none;font-family:var(--sans);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.84rem;padding:12px 18px;min-height:48px;display:inline-flex;align-items:center}
+  .professional-actions a.download:hover{background:var(--ink);color:var(--paper)}
+  .actions-note{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin:14px 0 0;line-height:1.6}
+  .editorial-grid article#contatti{grid-column:1/-1}
+  .contact-warning{border:1px solid var(--rule-soft);border-top:3px solid var(--accent);background:var(--accent-soft);padding:16px 18px;margin:0 0 20px}
+  .contact-warning p{margin:0}
+  .contact-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule-soft);margin:0 0 20px}
+  .contact-path{padding:22px;border-right:1px solid var(--rule-soft);display:flex;flex-direction:column;min-width:0}
+  .contact-path:last-child{border-right:0}
+  .contact-path .label{font-family:var(--sans);font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+  .contact-path h4{font-family:var(--serif);font-size:1.32rem;line-height:1.25;margin:0 0 10px}
+  .contact-path p{margin:0 0 12px}
+  .contact-path ul{margin:0 0 6px;padding-left:20px}
+  .contact-path .path-cta{margin-top:auto;padding-top:16px}
+  .contact-path .path-cta a{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--sans);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.82rem;padding:12px 14px;text-align:center}
+  .contact-path .path-cta a:hover{background:var(--ink)}
+  .contact-general{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+  .contact-general p{margin:0}
+  .contact .btn-row{display:flex;gap:12px;flex-wrap:wrap}
+  .contact a.btn.download{background:transparent;border:2px solid var(--paper);color:var(--paper)}
+  .contact a.btn.download:hover{background:var(--paper);color:var(--ink)}
+  @media (max-width:900px){
+    .contact-paths{grid-template-columns:1fr}
+    .contact-path{border-right:0;border-bottom:1px solid var(--rule-soft)}
+    .contact-path:last-child{border-bottom:0}
+  }
+  @media (max-width:560px){
+    .professional-actions a.download{width:100%;justify-content:center}
+    .contact .btn-row{width:100%}
+    .contact a.btn{width:100%;justify-content:center}
+  }
+  @media print{.contact-paths{grid-template-columns:1fr}.contact-path{break-inside:avoid}.path-cta{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -720,7 +754,7 @@
 <button class="to-top" id="toTop" type="button" aria-label="Torna all’inizio della pagina">↑</button>
 <div class="topbar"><div class="wrap">
   <span><strong id="today">—</strong> &nbsp;·&nbsp; Sito web</span>
-  <span class="update-tag">Aggiornato al 15 dicembre 2026</span>
+  <span class="update-tag">Aggiornato al 16 dicembre 2026</span>
 </div></div>
 
 <header class="masthead">
@@ -758,7 +792,7 @@
 
 <main class="wrap" id="contenuto">
 
-  <div class="ticker"><b>Aggiornamenti</b><span><a href="#portfolio">Beatrice, project worker e critica giornalistica: portfolio, sei progetti, ambiti di collaborazione e competenze</a> · <a href="#relazione-trasparenza">Verifica completa dei 26 dossier, 15 dicembre 2026: correzioni e punti incerti dichiarati nella Relazione e trasparenza</a> · <a href="#altre-pubblicazioni-miliani">Bibliografia completa di Martina Miliani 2018–2026: aggiunte le altre pubblicazioni 2018–2023, ultimo controllo 15 dicembre 2026 e aggiornamento settimanale solo con novità verificate</a> · <a href="#pubblicazioni-miliani">Pubblicazioni recenti 2024–2026: in evidenza il manuale Hoepli di Natural Language Processing (2025)</a> · <a href="#biografia-miliani">Biografia reale e verificata di Martina Miliani, con cronologia professionale e fonti primarie</a> · <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a> · <a href="#oriana-fallaci">Nuovi testi · Oriana Fallaci: giornalismo, interviste, opere e controversie</a> · <a href="#ludwig-meyer">Ludwig Meyer: psichiatria forense, imputabilità diminuita e rapporto tra perito e giudice</a> · <a href="#famiglia-bosco">Famiglia del bosco di Palmoli: giudici minorili, CTU e contro-perizia, istanza per il Natale</a> · <a href="#melania-rea">Reati di genere: il caso di Melania Rea</a> · <a href="#defraudazione">«Defraudazione»: perché non è un reato autonomo e quali fattispecie contano</a> · <a href="#de-gennaro">Caso De Gennaro: Riesame rinviato al 12 gennaio</a> · <a href="#detenzione-testimonianza">Detenzione e testimonianza degli imputati: la nuova guida</a> · <a href="#messaggero">Da Il Messaggero: la rassegna sui casi del sito</a></span></div>
+  <div class="ticker"><b>Aggiornamenti</b><span><a href="#contatti">Scheda di presentazione scaricabile (PDF) e contatti in tre percorsi: collaborazione, correzione, replica</a> · <a href="#portfolio">Beatrice, project worker e critica giornalistica: portfolio, sei progetti, ambiti di collaborazione e competenze</a> · <a href="#relazione-trasparenza">Verifica completa dei 26 dossier, 15 dicembre 2026: correzioni e punti incerti dichiarati nella Relazione e trasparenza</a> · <a href="#altre-pubblicazioni-miliani">Bibliografia completa di Martina Miliani 2018–2026: aggiunte le altre pubblicazioni 2018–2023, ultimo controllo 15 dicembre 2026 e aggiornamento settimanale solo con novità verificate</a> · <a href="#pubblicazioni-miliani">Pubblicazioni recenti 2024–2026: in evidenza il manuale Hoepli di Natural Language Processing (2025)</a> · <a href="#biografia-miliani">Biografia reale e verificata di Martina Miliani, con cronologia professionale e fonti primarie</a> · <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a> · <a href="#oriana-fallaci">Nuovi testi · Oriana Fallaci: giornalismo, interviste, opere e controversie</a> · <a href="#ludwig-meyer">Ludwig Meyer: psichiatria forense, imputabilità diminuita e rapporto tra perito e giudice</a> · <a href="#famiglia-bosco">Famiglia del bosco di Palmoli: giudici minorili, CTU e contro-perizia, istanza per il Natale</a> · <a href="#melania-rea">Reati di genere: il caso di Melania Rea</a> · <a href="#defraudazione">«Defraudazione»: perché non è un reato autonomo e quali fattispecie contano</a> · <a href="#de-gennaro">Caso De Gennaro: Riesame rinviato al 12 gennaio</a> · <a href="#detenzione-testimonianza">Detenzione e testimonianza degli imputati: la nuova guida</a> · <a href="#messaggero">Da Il Messaggero: la rassegna sui casi del sito</a></span></div>
 
   <!-- PRESENTAZIONE PROFESSIONALE -->
   <section class="professional-band" id="presentazione-professionale" aria-labelledby="presentazione-title">
@@ -773,9 +807,11 @@
       <li><a href="#contatti">Contatti</a></li>
     </ol>
     <div class="professional-actions">
-      <a class="primary" href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Proponi una collaborazione</a>
+      <a class="primary" href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Proposta%20di%20collaborazione%20%E2%80%94%20%5Bazienda/organizzazione%5D&amp;body=%2A%2AAzienda%20/%20organizzazione%3A%2A%2A%0A%0A%2A%2ATipo%20di%20progetto%2A%2A%20%28progettazione%20culturale%20o%20editoriale%2C%20ricerca%20documentale%2C%20critica%20giornalistica%2C%20verifica%20delle%20fonti%2C%20archivio%20digitale%2C%20analisi%20testuale/NLP%2C%20serious%20game%2C%20laboratorio%20educativo%29%3A%0A%0A%2A%2AObiettivi%3A%2A%2A%0A%0A%2A%2ATempi%20indicativi%3A%2A%2A%0A%0A%2A%2AMateriali%20disponibili%2A%2A%20%28descrizione%2C%20senza%20allegare%20documenti%20riservati%29%3A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20inserire%20solo%20una%20richiesta%20iniziale%20non%20riservata%2C%20senza%20dati%20personali%20sensibili%2C%20documenti%20riservati%20o%20informazioni%20commerciali%20confidenziali." target="_blank" rel="noopener">Proponi una collaborazione</a>
+      <a class="download" href="files/scheda-presentazione-beatrice.pdf" download>Scarica scheda di presentazione (PDF)</a>
       <a href="#ambiti-collaborazione">Cosa posso fare per un’azienda →</a>
     </div>
+    <p class="actions-note">La <strong>scheda di presentazione in PDF</strong> (una pagina) riassume profilo, otto ambiti di collaborazione, sei progetti, metodo sulle fonti e percorso di lettura: è pensata per essere allegata o inoltrata in azienda. Per scrivere, i <a href="#contatti">contatti sono organizzati in tre percorsi</a> tramite le Issues pubbliche di GitHub.</p>
   </section>
 
   <!-- HERO -->
@@ -3001,7 +3037,8 @@
           <div><dt>Ambiti</dt><dd>Digital Humanities, filologia digitale, archivi, serious games e progettazione culturale</dd></div>
           <div><dt>Metodi</dt><dd>Edizioni TEI-XML, stilometria, NLP, analisi dei dati e narrazione interattiva</dd></div>
           <div><dt>Pratica</dt><dd>Teatro immaginativo ed educativo, archivistica e progettualità socio-educativa</dd></div>
-          <div><dt>Contatti</dt><dd>Solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a></dd></div>
+          <div><dt>Contatti</dt><dd><a href="#contatti">Tre percorsi</a> tramite le Issues pubbliche di GitHub</dd></div>
+          <div><dt>Scheda</dt><dd><a href="files/scheda-presentazione-beatrice.pdf" download>Scarica la scheda di presentazione (PDF, una pagina)</a></dd></div>
         </dl>
       </aside>
     </div>
@@ -3262,15 +3299,15 @@
 
     <div class="portfolio-contact">
       <h3>Proponi una collaborazione</h3>
-      <p>Per un’azienda o un’organizzazione interessata a progetti culturali, editoriali o digitali, ricerca documentale, critica giornalistica, verifica delle fonti, archivi digitali, analisi testuale/NLP, serious games o laboratori educativi, il primo contatto avviene esclusivamente tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>: sono pubbliche, quindi non inviare dati personali o documenti sensibili. Disponibilità e forme di collaborazione si definiscono caso per caso.</p>
-      <div class="professional-actions"><a class="primary" href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Proponi una collaborazione</a><a href="#ambiti-collaborazione">Rivedi gli ambiti di collaborazione →</a></div>
+      <p>Per un’azienda o un’organizzazione interessata a progetti culturali, editoriali o digitali, ricerca documentale, critica giornalistica, verifica delle fonti, archivi digitali, analisi testuale/NLP, serious games o laboratori educativi, il primo contatto avviene esclusivamente tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, con un modulo già predisposto per indicare azienda, obiettivi, tempi e materiali: le Issues sono pubbliche, quindi va inserita solo una richiesta iniziale non riservata, senza dati personali, documenti sensibili o informazioni commerciali confidenziali. Disponibilità e forme di collaborazione si definiscono caso per caso; per correzioni e repliche ci sono <a href="#contatti">percorsi dedicati nella sezione Contatti</a>.</p>
+      <div class="professional-actions"><a class="primary" href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Proposta%20di%20collaborazione%20%E2%80%94%20%5Bazienda/organizzazione%5D&amp;body=%2A%2AAzienda%20/%20organizzazione%3A%2A%2A%0A%0A%2A%2ATipo%20di%20progetto%2A%2A%20%28progettazione%20culturale%20o%20editoriale%2C%20ricerca%20documentale%2C%20critica%20giornalistica%2C%20verifica%20delle%20fonti%2C%20archivio%20digitale%2C%20analisi%20testuale/NLP%2C%20serious%20game%2C%20laboratorio%20educativo%29%3A%0A%0A%2A%2AObiettivi%3A%2A%2A%0A%0A%2A%2ATempi%20indicativi%3A%2A%2A%0A%0A%2A%2AMateriali%20disponibili%2A%2A%20%28descrizione%2C%20senza%20allegare%20documenti%20riservati%29%3A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20inserire%20solo%20una%20richiesta%20iniziale%20non%20riservata%2C%20senza%20dati%20personali%20sensibili%2C%20documenti%20riservati%20o%20informazioni%20commerciali%20confidenziali." target="_blank" rel="noopener">Proponi una collaborazione</a><a class="download" href="files/scheda-presentazione-beatrice.pdf" download>Scarica scheda di presentazione (PDF)</a><a href="#ambiti-collaborazione">Rivedi gli ambiti di collaborazione →</a></div>
     </div>
   </section>
 
   <!-- PAGINE REDAZIONALI -->
   <section class="block" id="metodo">
     <div class="sec-head"><h2>Metodo, fonti e garanzie</h2><p>Come lavoriamo e come segnalare un errore</p></div>
-    <p class="dossier-intro">Questo archivio raccoglie dossier e approfondimenti costruiti su fonti pubbliche, distinguendo fatti accertati, ipotesi investigative e posizioni delle difese. Le pagine seguenti fissano le regole di metodo, correzione e privacy; i contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>.</p>
+    <p class="dossier-intro">Questo archivio raccoglie dossier e approfondimenti costruiti su fonti pubbliche, distinguendo fatti accertati, ipotesi investigative e posizioni delle difese. Le pagine seguenti fissano le regole di metodo, correzione e privacy; i contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, organizzate in <a href="#contatti">tre percorsi</a>: proposta di collaborazione, segnalazione di correzione e diritto di replica.</p>
     <div class="editorial-grid">
       <article id="fonti">
         <h3>Metodo e fonti</h3>
@@ -3284,7 +3321,7 @@
       </article>
       <article id="correzioni">
         <h3>Correzioni e diritto di replica</h3>
-        <p>Chi ritiene che un articolo contenga un errore o leda la propria reputazione può chiedere una verifica tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, indicando pagina, passaggio contestato e riferimenti alle fonti da controllare.</p>
+        <p>Chi ritiene che un articolo contenga un errore può usare il percorso <a href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Segnalazione%20di%20correzione%20%E2%80%94%20%5Bpagina/dossier%5D&amp;body=%2A%2APagina%20/%20dossier%2A%2A%20%28titolo%20e%20link%20alla%20sezione%20del%20sito%29%3A%0A%0A%2A%2AAffermazione%20da%20verificare%2A%2A%20%28citazione%20del%20passaggio%29%3A%0A%0A%2A%2AFonte%20a%20supporto%20della%20correzione%2A%2A%20%28link%20o%20riferimento%20verificabile%29%3A%0A%0A%2A%2ACorrezione%20proposta%3A%2A%2A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20non%20inserire%20dati%20personali%20sensibili%20o%20documenti%20riservati." target="_blank" rel="noopener">«Segnala una correzione»</a>; chi ritiene che un dossier leda la propria reputazione può chiedere un chiarimento con il percorso <a href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Diritto%20di%20replica%20/%20chiarimento%20%E2%80%94%20%5Bdossier%5D&amp;body=%2A%2ADossier%20interessato%2A%2A%20%28titolo%20e%20link%20alla%20sezione%20del%20sito%29%3A%0A%0A%2A%2APosizione%20da%20chiarire%2A%2A%20%28passaggio%20contestato%20e%20chiarimento%29%3A%0A%0A%2A%2ADocumenti%20/%20fonti%20a%20supporto%2A%2A%20%28link%20o%20riferimenti%20verificabili%29%3A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20non%20inserire%20dati%20personali%20sensibili%20o%20documenti%20riservati.%20Le%20repliche%20pertinenti%20saranno%20valutate%20e%2C%20se%20pubblicate%2C%20collegate%20al%20dossier%20interessato." target="_blank" rel="noopener">«Diritto di replica / chiarimento»</a>. Entrambi aprono una Issue GitHub già predisposta per indicare pagina o dossier, passaggio contestato e riferimenti alle fonti da controllare.</p>
         <ul>
           <li>Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</li>
           <li>Le correzioni sostanziali saranno segnalate in modo visibile, con data e natura della modifica.</li>
@@ -3304,9 +3341,49 @@
       </article>
       <article id="contatti">
         <h3>Contatti</h3>
-        <div class="contact-box">
-          <p>Per segnalazioni e richieste di correzione è possibile usare le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
-          <p><a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Apri le GitHub Issues ↗</a></p>
+        <p>Non sono pubblicati email, telefono, indirizzo o profili social: l’unico canale di contatto sono le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a> di questo sito. Per rendere il primo messaggio già completo, scegli il percorso adatto: ogni pulsante apre una Issue con titolo e campi già predisposti da compilare (serve un account GitHub gratuito).</p>
+        <div class="contact-warning">
+          <p><strong>Attenzione: le Issues sono pubbliche</strong> e visibili a chiunque, anche senza account GitHub. Non inserire dati personali sensibili, documenti riservati, informazioni commerciali confidenziali o dettagli che identifichino minori. Per una collaborazione, l’azienda può lasciare solo una <strong>richiesta iniziale non riservata</strong>: gli eventuali dettagli riservati si definiscono in un secondo momento, fuori dalle Issues. Non vengono promessi tempi di risposta.</p>
+        </div>
+        <div class="contact-paths">
+          <div class="contact-path">
+            <p class="label">Per aziende e organizzazioni</p>
+            <h4>Proponi una collaborazione</h4>
+            <p>Per progetti culturali, editoriali o digitali, ricerca documentale, critica giornalistica, verifica delle fonti, archivi digitali, analisi testuale/NLP, serious games e laboratori educativi.</p>
+            <ul>
+              <li>Azienda o organizzazione</li>
+              <li>Tipo di progetto e obiettivi</li>
+              <li>Tempi indicativi</li>
+              <li>Materiali disponibili (solo descrizione)</li>
+            </ul>
+            <p class="path-cta"><a href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Proposta%20di%20collaborazione%20%E2%80%94%20%5Bazienda/organizzazione%5D&amp;body=%2A%2AAzienda%20/%20organizzazione%3A%2A%2A%0A%0A%2A%2ATipo%20di%20progetto%2A%2A%20%28progettazione%20culturale%20o%20editoriale%2C%20ricerca%20documentale%2C%20critica%20giornalistica%2C%20verifica%20delle%20fonti%2C%20archivio%20digitale%2C%20analisi%20testuale/NLP%2C%20serious%20game%2C%20laboratorio%20educativo%29%3A%0A%0A%2A%2AObiettivi%3A%2A%2A%0A%0A%2A%2ATempi%20indicativi%3A%2A%2A%0A%0A%2A%2AMateriali%20disponibili%2A%2A%20%28descrizione%2C%20senza%20allegare%20documenti%20riservati%29%3A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20inserire%20solo%20una%20richiesta%20iniziale%20non%20riservata%2C%20senza%20dati%20personali%20sensibili%2C%20documenti%20riservati%20o%20informazioni%20commerciali%20confidenziali." target="_blank" rel="noopener">Proponi una collaborazione ↗</a></p>
+          </div>
+          <div class="contact-path">
+            <p class="label">Per chi legge i dossier</p>
+            <h4>Segnala una correzione</h4>
+            <p>Per errori o imprecisioni in un dossier o in una pagina del sito: la segnalazione viene verificata sulle fonti e le correzioni sostanziali sono segnalate in modo visibile.</p>
+            <ul>
+              <li>Pagina o dossier interessato</li>
+              <li>Affermazione da verificare</li>
+              <li>Fonte a supporto della correzione</li>
+            </ul>
+            <p class="path-cta"><a href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Segnalazione%20di%20correzione%20%E2%80%94%20%5Bpagina/dossier%5D&amp;body=%2A%2APagina%20/%20dossier%2A%2A%20%28titolo%20e%20link%20alla%20sezione%20del%20sito%29%3A%0A%0A%2A%2AAffermazione%20da%20verificare%2A%2A%20%28citazione%20del%20passaggio%29%3A%0A%0A%2A%2AFonte%20a%20supporto%20della%20correzione%2A%2A%20%28link%20o%20riferimento%20verificabile%29%3A%0A%0A%2A%2ACorrezione%20proposta%3A%2A%2A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20non%20inserire%20dati%20personali%20sensibili%20o%20documenti%20riservati." target="_blank" rel="noopener">Segnala una correzione ↗</a></p>
+          </div>
+          <div class="contact-path">
+            <p class="label">Per le persone citate</p>
+            <h4>Diritto di replica / chiarimento</h4>
+            <p>Per chi è citato in un dossier e ritiene che una ricostruzione leda la propria reputazione o vada chiarita: le repliche pertinenti saranno valutate e, se pubblicate, collegate al dossier interessato.</p>
+            <ul>
+              <li>Dossier interessato</li>
+              <li>Posizione da chiarire</li>
+              <li>Documenti o fonti a supporto</li>
+            </ul>
+            <p class="path-cta"><a href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Diritto%20di%20replica%20/%20chiarimento%20%E2%80%94%20%5Bdossier%5D&amp;body=%2A%2ADossier%20interessato%2A%2A%20%28titolo%20e%20link%20alla%20sezione%20del%20sito%29%3A%0A%0A%2A%2APosizione%20da%20chiarire%2A%2A%20%28passaggio%20contestato%20e%20chiarimento%29%3A%0A%0A%2A%2ADocumenti%20/%20fonti%20a%20supporto%2A%2A%20%28link%20o%20riferimenti%20verificabili%29%3A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20non%20inserire%20dati%20personali%20sensibili%20o%20documenti%20riservati.%20Le%20repliche%20pertinenti%20saranno%20valutate%20e%2C%20se%20pubblicate%2C%20collegate%20al%20dossier%20interessato." target="_blank" rel="noopener">Chiedi replica o chiarimento ↗</a></p>
+          </div>
+        </div>
+        <div class="contact-general">
+          <div class="professional-actions"><a class="download" href="files/scheda-presentazione-beatrice.pdf" download>Scarica scheda di presentazione (PDF)</a></div>
+          <p>La scheda PDF (una pagina) riassume profilo, ambiti, progetti e metodo. Per ogni altra richiesta resta disponibile l’<a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">elenco generale delle GitHub Issues ↗</a>.</p>
         </div>
       </article>
     </div>
@@ -3316,14 +3393,14 @@
   <section class="block" id="relazione-trasparenza" aria-labelledby="relazione-title">
     <div class="sec-head"><h2 id="relazione-title">Relazione e trasparenza</h2><p>Dove, quando, perché e con quale intelligenza artificiale</p></div>
     <p class="dossier-intro">Questa relazione spiega in modo verificabile come è nato «La Voce Quotidiana», dove si trova, quando è stato costruito e aggiornato, perché esiste e quale intelligenza artificiale è stata usata per realizzarlo. Serve a chi legge per distinguere il lavoro di ricerca e scrittura assistito dall’IA dalle decisioni, dalle richieste e dal controllo che restano umani.</p>
-    <p class="updated">Relazione redatta e aggiornata il 15 dicembre 2026 · Sito pubblicato su GitHub Pages il 15 dicembre 2026 · Biografia reale approvata da Beatrice il 15 dicembre 2026 · Portfolio integrato il 15 dicembre 2026 · Contatti solo tramite GitHub Issues</p>
+    <p class="updated">Relazione redatta il 15 dicembre 2026 e aggiornata il 16 dicembre 2026 · Sito pubblicato su GitHub Pages il 15 dicembre 2026 · Biografia reale approvata da Beatrice il 15 dicembre 2026 · Portfolio integrato il 15 dicembre 2026 · Scheda di presentazione scaricabile e contatti in tre percorsi dal 16 dicembre 2026 · Contatti solo tramite GitHub Issues</p>
 
     <div class="report-grid">
       <article>
         <p class="label">Dove</p>
         <h3>Pubblicato su GitHub Pages il 15 dicembre 2026</h3>
         <p>Il sito è stato creato con l’aiuto di Muse, su richiesta di Beatrice, ed è stato <strong>pubblicato il 15 dicembre 2026 su GitHub Pages</strong> all’indirizzo <a href="https://beatrice-www.github.io/beatrice-www/" target="_blank" rel="noopener">beatrice-www.github.io/beatrice-www</a>, dal repository <a href="https://github.com/beatrice-www/beatrice-www" target="_blank" rel="noopener">beatrice-www/beatrice-www</a>, in sostituzione del template presente in quel repository. Il link pubblico è attivo e gli aggiornamenti verificati dei dossier vengono pubblicati online allo stesso indirizzo.</p>
-        <p>I contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>: non sono pubblicati email, telefono, indirizzo o profili social. Eventuali altri link esterni portano alle fonti citate, per esempio articoli e documenti istituzionali.</p>
+        <p>I contatti avvengono solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, organizzate dal 16 dicembre 2026 in <a href="#contatti">tre percorsi con moduli predisposti</a> (collaborazione, correzione, replica): non sono pubblicati email, telefono, indirizzo o profili social. Dalla stessa data è scaricabile la <a href="files/scheda-presentazione-beatrice.pdf" download>scheda di presentazione in PDF</a> (una pagina). Eventuali altri link esterni portano alle fonti citate, per esempio articoli e documenti istituzionali.</p>
       </article>
       <article>
         <p class="label">Quando</p>
@@ -3351,7 +3428,8 @@
       <div><dt>Data di sviluppo</dt><dd><b>15 dicembre 2026</b>, con ampliamenti e rifiniture nella stessa giornata.</dd></div>
       <div><dt>Biografia</dt><dd>Biografia reale approvata da Beatrice il <b>15 dicembre 2026</b>, con il solo nome «Beatrice».</dd></div>
       <div><dt>Portfolio</dt><dd><a href="#portfolio">Portfolio · Progetti e competenze</a>, integrato il <b>15 dicembre 2026</b> come sezione di profilo: non è un nuovo dossier e il conteggio resta di <b>26 dossier giornalistici</b>.</dd></div>
-      <div><dt>Contatti</dt><dd>Solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, che sono pubbliche.</dd></div>
+      <div><dt>Contatti</dt><dd>Solo tramite le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>, che sono pubbliche: dal <b>16 dicembre 2026</b> in <a href="#contatti">tre percorsi con moduli predisposti</a> per collaborazione, correzione e replica, senza tempi di risposta promessi.</dd></div>
+      <div><dt>Scheda scaricabile</dt><dd><a href="files/scheda-presentazione-beatrice.pdf" download>Scheda di presentazione in PDF</a> (una pagina: profilo, otto ambiti, sei progetti, metodo e percorso di lettura), aggiunta il <b>16 dicembre 2026</b> con la stessa scelta di riservatezza di biografia e portfolio.</dd></div>
       <div><dt>Curatrice e finalità</dt><dd>Beatrice, project worker e critica giornalistica; archivio a scopo informativo e didattico e presentazione professionale a un’azienda, non testata registrata.</dd></div>
       <div><dt>Intelligenza artificiale</dt><dd><b>Muse di Meta</b>, modello <b>Muse Spark</b>, usata per ricerca, sintesi, scrittura, organizzazione e codice.</dd></div>
       <div><dt>Controllo umano</dt><dd>Necessario a ogni aggiornamento pubblicato su GitHub: verifica di fatti, nomi, date, fonti e diritti.</dd></div>
@@ -3410,6 +3488,11 @@
         <p>Scelta di privacy applicata all’integrazione: viene mostrato solo il nome Beatrice, senza cognome, città o regione, università o ateneo, nome della scuola, email o social; i contatti restano solo tramite GitHub Issues e il collegamento esterno del file originario non è stato inserito perché non conforme a questa scelta. Il portfolio è una sezione di profilo, non un dossier giornalistico: l’archivio continua a contare <strong>26 dossier</strong>.</p>
       </div>
       <div class="doc-note">
+        <h3>Scheda scaricabile e contatti in tre percorsi · 16 dicembre 2026</h3>
+        <p>Il 16 dicembre 2026, applicando i consigli di una guida alla costruzione di siti personali e portfolio fornita da Beatrice, sono stati aggiunti una <a href="files/scheda-presentazione-beatrice.pdf" download>scheda di presentazione scaricabile in PDF</a> (una pagina: profilo come project worker e critica giornalistica, otto ambiti di collaborazione, sei progetti, metodo sulle fonti e percorso di lettura) e una riorganizzazione della sezione <a href="#contatti">Contatti</a> in tre percorsi distinti con moduli GitHub già predisposti: «Proponi una collaborazione» per aziende e organizzazioni, «Segnala una correzione» per chi legge i dossier e «Diritto di replica / chiarimento» per le persone citate. I pulsanti di download sono presenti in apertura, nel Portfolio e nei Contatti.</p>
+        <p>La scelta di riservatezza non cambia: scheda e contatti mostrano solo il nome Beatrice, senza cognome, città o regione, università, nome della scuola, email, telefono o profili social, e nessun contatto diretto è stato aggiunto. Le Issues restano pubbliche: il sito avverte in modo visibile di non inviare dati sensibili, personali o riservati e che per le collaborazioni l’azienda può lasciare solo una richiesta iniziale non riservata; non vengono promessi tempi di risposta.</p>
+      </div>
+      <div class="doc-note">
         <h3>Verifica completa dei contenuti · 15 dicembre 2026</h3>
         <p>Il 15 dicembre 2026 tutti i 26 dossier dell’archivio sono stati ricontrollati: nomi propri e grafie, date e cronologie, titoli, autori, editori, ISBN e DOI, stati processuali e presunzione di innocenza, distinzione tra fatti, accuse, difese e opinioni, numeri e definizioni sui femminicidi, riferimenti normativi, tutela dei minori, collegamenti esterni e ancore interne, conteggi e coerenza tra menu, indice, cronologia e archivio ricercabile.</p>
         <p>Correzioni apportate: eliminato il riferimento alla Pasquetta per il 18 aprile 2011 nel caso Melania Rea (la Pasqua del 2011 cadeva il 24 aprile); completato il nome di Giuseppe Geremia Lombardo nell’indice dei casi; riordinata la cronologia generale (voce Miliani 2017–2026 e udienze del gennaio–febbraio 2027) e la cronologia del dossier De Gennaro (27 novembre–1° dicembre, 2–3 dicembre e 3 dicembre 2026 in sequenza); ricontrollate le cronologie degli altri dossier senza altre inversioni; sostituito un collegamento non più raggiungibile sul parere del 2019 nel dossier Caleca con la sentenza del TAR Lazio che lo richiama; aggiornata questa relazione con le sezioni su Ludwig Meyer, Oriana Fallaci e Martina Miliani e con tutti i monitoraggi concordati. Restano dichiarate in pagina le lacune non verificabili sulle fonti primarie, per esempio alcuni dettagli della biografia di Martina Miliani e la citazione definitiva degli atti CLiC-it 2026.</p>
@@ -3435,7 +3518,8 @@
           <div><dt>Interessi</dt><dd>Psichiatria forense, letteratura, giornalismo e narrativa contemporanea</dd></div>
           <div><dt>Autori di riferimento</dt><dd>Oriana Fallaci, Cesare Pavese, Montgomery e Louisa May Alcott</dd></div>
           <div><dt>Portfolio</dt><dd><a href="#portfolio">Progetti e competenze</a></dd></div>
-          <div><dt>Contatti</dt><dd><a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">GitHub Issues</a></dd></div>
+          <div><dt>Scheda</dt><dd><a href="files/scheda-presentazione-beatrice.pdf" download>Scheda di presentazione (PDF)</a></dd></div>
+          <div><dt>Contatti</dt><dd><a href="#contatti">Tre percorsi via GitHub Issues</a></dd></div>
         </dl>
       </div>
 
@@ -3445,7 +3529,7 @@
         <p>Beatrice è laureata in Beni culturali, indirizzo storico-archeologico. È appassionata di psichiatria forense, letteratura e giornalismo, con un particolare interesse per la narrativa contemporanea. Tra i suoi autori di riferimento ci sono Oriana Fallaci, Cesare Pavese, Montgomery e Louisa May Alcott, autrice di <em>Piccole donne</em>. In questo archivio raccoglie dossier e approfondimenti costruiti su fonti pubbliche, distinguendo fatti accertati, ipotesi investigative e posizioni delle difese.</p>
         <p>Accanto alla laurea in Beni culturali, il suo percorso in Informatica Umanistica e Digital Humanities collega filologia classica e critica letteraria a metodologie computazionali, archivi digitali, serious games e narrazioni interattive. Nel <a href="#portfolio"><strong>portfolio</strong></a> sono raccolti sei progetti — dall’edizione digitale di Mario Luzi all’archivio numismatico, da “The Bluff”, “Manzoni 404” e “Archivio Sintomo” alla pipeline NLP — insieme a esperienze archivistiche, teatro immaginativo ed educativo, progettualità socio-educativa e competenze tecniche e di scrittura.</p>
         <p>Come <strong>project worker e critica giornalistica</strong>, Beatrice mette queste competenze a disposizione di progetti culturali, editoriali e digitali: ricerca documentale e dossier, verifica delle fonti, analisi dei media, archivi e contenuti digitali, analisi testuale e NLP, serious games e narrazione interattiva. Gli <a href="#ambiti-collaborazione">ambiti di collaborazione</a> sono collegati a progetti e dossier già presenti in questo sito, così che metodo ed evidenze possano essere valutati direttamente.</p>
-        <p class="bio-contact">Per proporre una collaborazione, oppure per segnalazioni e richieste di correzione, è possibile usare le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
+        <p class="bio-contact">Per proporre una collaborazione, segnalare una correzione o chiedere una replica ci sono <a href="#contatti">tre percorsi di contatto</a> tramite le Issues del repository GitHub, con moduli già predisposti; è anche scaricabile la <a href="files/scheda-presentazione-beatrice.pdf" download>scheda di presentazione in PDF</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
         <div class="tags" aria-label="Interessi">
           <span>Psichiatria forense</span><span>Letteratura</span><span>Giornalismo</span><span>Narrativa contemporanea</span><span>Project worker</span><span>Critica giornalistica</span><span>Digital Humanities</span><span>Filologia digitale</span><span>Serious games</span>
         </div>
@@ -3458,9 +3542,12 @@
   <div class="wrap">
     <div>
       <h2>Proponi una collaborazione</h2>
-      <p>Per proporre una collaborazione come project worker e critica giornalistica, oppure per segnalazioni, correzioni e repliche, è possibile usare le <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
+      <p>Per proporre una collaborazione come project worker e critica giornalistica, oppure per segnalazioni, correzioni e repliche, ci sono <a href="#contatti">tre percorsi di contatto</a> tramite le Issues del repository GitHub, con moduli già predisposti. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</p>
     </div>
-    <a class="btn" href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Proponi una collaborazione</a>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/beatrice-www/beatrice-www/issues/new?title=Proposta%20di%20collaborazione%20%E2%80%94%20%5Bazienda/organizzazione%5D&amp;body=%2A%2AAzienda%20/%20organizzazione%3A%2A%2A%0A%0A%2A%2ATipo%20di%20progetto%2A%2A%20%28progettazione%20culturale%20o%20editoriale%2C%20ricerca%20documentale%2C%20critica%20giornalistica%2C%20verifica%20delle%20fonti%2C%20archivio%20digitale%2C%20analisi%20testuale/NLP%2C%20serious%20game%2C%20laboratorio%20educativo%29%3A%0A%0A%2A%2AObiettivi%3A%2A%2A%0A%0A%2A%2ATempi%20indicativi%3A%2A%2A%0A%0A%2A%2AMateriali%20disponibili%2A%2A%20%28descrizione%2C%20senza%20allegare%20documenti%20riservati%29%3A%0A%0A---%0ALe%20Issues%20sono%20pubbliche%3A%20inserire%20solo%20una%20richiesta%20iniziale%20non%20riservata%2C%20senza%20dati%20personali%20sensibili%2C%20documenti%20riservati%20o%20informazioni%20commerciali%20confidenziali." target="_blank" rel="noopener">Proponi una collaborazione</a>
+      <a class="btn download" href="files/scheda-presentazione-beatrice.pdf" download>Scarica scheda di presentazione (PDF)</a>
+    </div>
   </div>
 </section>
 
