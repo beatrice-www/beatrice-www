@@ -753,6 +753,42 @@
   }
   @media print{.contact-paths{grid-template-columns:1fr}.contact-path{break-inside:avoid}.path-cta{display:none!important}}
 
+  /* risultati: articoli e dossier pubblicati */
+  .results-summary{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule-soft);border-top:3px solid var(--rule);margin:0 0 30px}
+  .results-summary div{padding:22px;border-right:1px solid var(--rule-soft)}
+  .results-summary div:last-child{border-right:0}
+  .results-summary strong{display:block;font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);line-height:1;font-weight:900;color:var(--accent)}
+  .results-summary span{display:block;font-family:var(--sans);font-size:.86rem;line-height:1.5;color:var(--ink-2);margin-top:8px}
+  .results-method{border:1px solid var(--rule-soft);background:var(--accent-soft);padding:20px 22px;margin:0 0 34px;color:var(--ink-2);line-height:1.65}
+  .results-method p{margin:0;max-width:var(--measure)}
+  .results-method a{font-weight:700;text-decoration-color:var(--accent)}
+  .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px 42px;align-items:start}
+  .results-group h3{font-family:var(--sans);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin:0;padding-bottom:10px;border-bottom:2px solid var(--rule)}
+  .results-group h3 span{color:var(--accent)}
+  .results-list{list-style:none;margin:0;padding:0;counter-reset:result-item}
+  .results-list li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule-soft);align-items:start}
+  .results-list li::before{counter-increment:result-item;content:counter(result-item);font-family:var(--sans);font-size:.82rem;font-weight:800;color:var(--accent);padding-top:4px}
+  .results-list a{font-family:var(--serif);font-size:1.14rem;line-height:1.3;font-weight:700;text-decoration:none}
+  .results-list a:hover{color:var(--accent)}
+  .results-meta{display:block;font-family:var(--sans);font-size:.8rem;line-height:1.5;color:var(--muted);margin-top:5px}
+  .results-note{display:block;color:var(--ink-2);font-size:.94rem;line-height:1.55;margin-top:5px}
+  .results-professional{margin-top:42px;border:1px solid var(--rule-soft);border-top:3px solid var(--accent);padding:clamp(22px,3.5vw,32px);background:var(--card)}
+  .results-professional h3{font-family:var(--serif);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15;margin:0 0 10px;font-weight:900}
+  .results-professional>p{color:var(--ink-2);line-height:1.65;margin:0 0 8px;max-width:var(--measure)}
+  .results-professional .results-list li{grid-template-columns:34px 1fr}
+  .results-professional .results-list li:last-child{border-bottom:0;padding-bottom:2px}
+  @media (max-width:900px){
+    .results-grid{grid-template-columns:1fr}
+    .results-summary{grid-template-columns:1fr}
+    .results-summary div{border-right:0;border-bottom:1px solid var(--rule-soft)}
+    .results-summary div:last-child{border-bottom:0}
+  }
+  @media (max-width:560px){
+    .results-summary div,.results-method,.results-professional{padding:20px 18px}
+    .results-list li{grid-template-columns:28px 1fr;gap:9px}
+  }
+  @media print{.results-grid{grid-template-columns:1fr}.results-group,.results-professional{break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -762,7 +798,7 @@
 <button class="to-top" id="toTop" type="button" aria-label="Torna all’inizio della pagina">↑</button>
 <div class="topbar"><div class="wrap">
   <span><strong id="today">—</strong> &nbsp;·&nbsp; Sito web</span>
-  <span class="update-tag">Aggiornato al 16 dicembre 2026</span>
+  <span class="update-tag">Aggiornato al 17 dicembre 2026</span>
 </div></div>
 
 <header class="masthead">
@@ -794,13 +830,14 @@
     <a href="#metodo">Metodo e fonti</a>
     <a href="#relazione-trasparenza">Relazione e trasparenza</a>
     <a href="#portfolio">Portfolio</a>
+    <a href="#risultati">Risultati</a>
     <a href="#biografia" class="bio">Biografia</a>
   </div>
 </nav>
 
 <main class="wrap" id="contenuto">
 
-  <div class="ticker"><b>Aggiornamenti</b><span><a href="#contatti">Scheda di presentazione scaricabile (PDF) e contatti in tre percorsi: collaborazione, correzione, replica</a> · <a href="#portfolio">Beatrice, project worker e critica giornalistica: portfolio, sei progetti, ambiti di collaborazione e competenze</a> · <a href="#relazione-trasparenza">Verifica completa dei 26 dossier, 15 dicembre 2026: correzioni e punti incerti dichiarati nella Relazione e trasparenza</a> · <a href="#altre-pubblicazioni-miliani">Bibliografia completa di Martina Miliani 2018–2026: aggiunte le altre pubblicazioni 2018–2023, ultimo controllo 15 dicembre 2026 e aggiornamento settimanale solo con novità verificate</a> · <a href="#pubblicazioni-miliani">Pubblicazioni recenti 2024–2026: in evidenza il manuale Hoepli di Natural Language Processing (2025)</a> · <a href="#biografia-miliani">Biografia reale e verificata di Martina Miliani, con cronologia professionale e fonti primarie</a> · <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a> · <a href="#oriana-fallaci">Nuovi testi · Oriana Fallaci: giornalismo, interviste, opere e controversie</a> · <a href="#ludwig-meyer">Ludwig Meyer: psichiatria forense, imputabilità diminuita e rapporto tra perito e giudice</a> · <a href="#famiglia-bosco">Famiglia del bosco di Palmoli: giudici minorili, CTU e contro-perizia, istanza per il Natale</a> · <a href="#melania-rea">Reati di genere: il caso di Melania Rea</a> · <a href="#defraudazione">«Defraudazione»: perché non è un reato autonomo e quali fattispecie contano</a> · <a href="#de-gennaro">Caso De Gennaro: Riesame rinviato al 12 gennaio</a> · <a href="#detenzione-testimonianza">Detenzione e testimonianza degli imputati: la nuova guida</a> · <a href="#messaggero">Da Il Messaggero: la rassegna sui casi del sito</a></span></div>
+  <div class="ticker"><b>Aggiornamenti</b><span><a href="#risultati">Risultati · Articoli e dossier pubblicati: 26 voci raggruppate per categoria, con date e link interni (aggiornato al 17 dicembre 2026)</a> · <a href="#contatti">Scheda di presentazione scaricabile (PDF) e contatti in tre percorsi: collaborazione, correzione, replica</a> · <a href="#portfolio">Beatrice, project worker e critica giornalistica: portfolio, sei progetti, ambiti di collaborazione e competenze</a> · <a href="#relazione-trasparenza">Verifica completa dei 26 dossier, 15 dicembre 2026: correzioni e punti incerti dichiarati nella Relazione e trasparenza</a> · <a href="#altre-pubblicazioni-miliani">Bibliografia completa di Martina Miliani 2018–2026: aggiunte le altre pubblicazioni 2018–2023, ultimo controllo 15 dicembre 2026 e aggiornamento settimanale solo con novità verificate</a> · <a href="#pubblicazioni-miliani">Pubblicazioni recenti 2024–2026: in evidenza il manuale Hoepli di Natural Language Processing (2025)</a> · <a href="#biografia-miliani">Biografia reale e verificata di Martina Miliani, con cronologia professionale e fonti primarie</a> · <a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a> · <a href="#oriana-fallaci">Nuovi testi · Oriana Fallaci: giornalismo, interviste, opere e controversie</a> · <a href="#ludwig-meyer">Ludwig Meyer: psichiatria forense, imputabilità diminuita e rapporto tra perito e giudice</a> · <a href="#famiglia-bosco">Famiglia del bosco di Palmoli: giudici minorili, CTU e contro-perizia, istanza per il Natale</a> · <a href="#melania-rea">Reati di genere: il caso di Melania Rea</a> · <a href="#defraudazione">«Defraudazione»: perché non è un reato autonomo e quali fattispecie contano</a> · <a href="#de-gennaro">Caso De Gennaro: Riesame rinviato al 12 gennaio</a> · <a href="#detenzione-testimonianza">Detenzione e testimonianza degli imputati: la nuova guida</a> · <a href="#messaggero">Da Il Messaggero: la rassegna sui casi del sito</a></span></div>
 
   <!-- PRESENTAZIONE PROFESSIONALE -->
   <section class="professional-band" id="presentazione-professionale" aria-labelledby="presentazione-title">
@@ -810,6 +847,7 @@
     <ol class="company-path" aria-label="Percorso di lettura per un’azienda">
       <li><a href="#biografia">Profilo</a></li>
       <li><a href="#portfolio">Portfolio e progetti</a></li>
+      <li><a href="#risultati">Risultati pubblicati</a></li>
       <li><a href="#metodo">Metodo e fonti</a></li>
       <li><a href="#indice">Dossier selezionati</a></li>
       <li><a href="#contatti">Contatti</a></li>
@@ -3318,6 +3356,99 @@
     </div>
   </section>
 
+  <!-- RISULTATI -->
+  <section class="block" id="risultati" aria-labelledby="risultati-title">
+    <div class="sec-head"><h2 id="risultati-title">Risultati · Articoli e dossier pubblicati</h2><p>Elenco aggiornato al 17 dicembre 2026</p></div>
+    <p class="dossier-intro">I risultati del lavoro pubblicato su questo sito da Beatrice, project worker e critica giornalistica: <strong>26 articoli e dossier</strong> raggruppati in sei categorie, con data di pubblicazione sul sito e collegamento diretto a ciascuna sezione. Gli articoli e i dossier dell’archivio sono stati pubblicati il <strong>15 dicembre 2026</strong>; il portfolio è stato integrato lo stesso giorno, mentre scheda di presentazione scaricabile, contatti in tre percorsi e nuova foto nel Portfolio e nella scheda sono del <strong>16 dicembre 2026</strong>. Questo elenco è stato aggiornato il <strong>17 dicembre 2026</strong>.</p>
+
+    <div class="results-summary" aria-label="Sintesi dei risultati pubblicati">
+      <div><strong>26</strong><span>articoli e dossier elencati, con link interno alla sezione corrispondente</span></div>
+      <div><strong>6</strong><span>categorie: letteratura e giornalismo, mafia e antimafia, casi giudiziari e cronaca, femminicidi e diritti, politica e storia, rassegne</span></div>
+      <div><strong>15–16</strong><span>dicembre 2026: pubblicazione dei dossier e del portfolio il 15; scheda PDF, contatti e foto il 16</span></div>
+    </div>
+
+    <div class="results-method">
+      <p><strong>Nota metodologica.</strong> I testi sono sintesi originali costruite su fonti pubbliche e citate nelle singole sezioni. Fatti accertati, ipotesi investigative e posizioni delle difese sono tenuti distinti; per indagati e imputati vale la presunzione di innocenza fino a eventuale sentenza definitiva. Su femminicidi e cronaca nera il taglio è sobrio e non sensazionalistico: per violenza e stalking è attivo 24 ore su 24 il numero gratuito e anonimo <strong>1522</strong>, in pericolo immediato il <strong>112</strong>. Metodo completo in <a href="#metodo">Metodo, fonti e garanzie</a>.</p>
+    </div>
+
+    <div class="results-grid">
+      <div class="results-group">
+        <h3>Letteratura e giornalismo <span>· 6</span></h3>
+        <ol class="results-list">
+          <li><div><a href="#bertoni">Nel nome di Dreyfus: il caso di coscienza secondo Clotilde Bertoni</a><span class="results-meta">Letteratura e giornalismo · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#bertoni">Letteratura e giornalismo: due mondi che si contaminano</a><span class="results-meta">Letteratura e giornalismo · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Secondo testo del dossier su Clotilde Bertoni.</span></div></li>
+          <li><div><a href="#beninati">Elena Beninati: Mediterraneo, diritti e documentario</a><span class="results-meta">Letteratura e giornalismo · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Selezione ragionata di articoli da <em>Maredolce</em>, con sintesi e link alla fonte.</span></div></li>
+          <li><div><a href="#oriana-fallaci">Oriana Fallaci: giornalismo, interviste e controversie</a><span class="results-meta">Letteratura e giornalismo · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#ludwig-meyer">Ludwig Meyer: psichiatria forense e giustizia</a><span class="results-meta">Letteratura e giornalismo · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#nlp-miliani">Natural Language Processing e interviste: gli studi di Martina Miliani</a><span class="results-meta">Letteratura e giornalismo · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Con biografia verificata e bibliografia ragionata 2018–2026.</span></div></li>
+        </ol>
+      </div>
+
+      <div class="results-group">
+        <h3>Mafia e antimafia <span>· 4</span></h3>
+        <ol class="results-list">
+          <li><div><a href="#moro">Rocco Chinnici, il caso Moro e il giornalismo antimafia</a><span class="results-meta">Mafia e antimafia · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#casi-mafiosi">Altri casi mafiosi: Totò Riina, i pentiti e il Maxiprocesso</a><span class="results-meta">Mafia e antimafia · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Buscetta, Contorno, Maxiprocesso e libri su Rocco e Giorgio Chinnici.</span></div></li>
+          <li><div><a href="#montante">Sistema Montante: cade l’associazione, restano corruzione e accessi abusivi</a><span class="results-meta">Mafia e antimafia · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#cuffaro">Caso Cuffaro 2026: patteggiamento nella sanità, processo per i coimputati</a><span class="results-meta">Mafia e antimafia · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+        </ol>
+      </div>
+
+      <div class="results-group">
+        <h3>Casi giudiziari e cronaca <span>· 12</span></h3>
+        <ol class="results-list">
+          <li><div><a href="#de-gennaro">Caso De Gennaro: depistaggio, agenda rossa e tracce audio</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#garlasco">Caso Garlasco: condanna di Stasi, revisione e processo chiesto per Sempio</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#armao">Caso Gaetano Armao: inchiesta per presunta corruzione a Palermo</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Con scheda su Giuseppe Geremia Lombardo, filone distinto della stessa inchiesta.</span></div></li>
+          <li><div><a href="#caleca">Pudicizia e impunità giudiziaria: il caso Nino Caleca</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#cronaca-nera">Cronaca nera: i casi recenti in Sicilia e in Italia</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#prescrizione">Reati caduti in prescrizione: Eternit, via D’Amelio e il caso Pivetti</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#galvagno-amata">Galvagno e Amata: due processi a Palermo, accuse e difese</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#iacolino">Caso Iacolino: mafia, sanità e il sequestro dei 90 mila euro</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#palamara">Caso Palamara: radiazione definitiva e revoca penale parziale</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#defraudazione">«Reato di defraudazione»: parola generica, fattispecie precise</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#detenzione-testimonianza">Detenzione e testimonianza degli imputati: stupefacenti, armi e riscontri</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          <li><div><a href="#famiglia-bosco">Famiglia del bosco di Palmoli: giudici minorili, CTU e contro-perizia</a><span class="results-meta">Casi giudiziari e cronaca · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+        </ol>
+      </div>
+
+      <div>
+        <div class="results-group">
+          <h3>Femminicidi e diritti <span>· 2</span></h3>
+          <ol class="results-list">
+            <li><div><a href="#femminicidi">Femminicidi recenti: dati a confronto, prevenzione e aiuto</a><span class="results-meta">Femminicidi e diritti · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Con scheda su Sarah Scazzi e richiamo al 1522 e al 112.</span></div></li>
+            <li><div><a href="#melania-rea">Melania Rea: il femminicidio del 2011 tra sentenza definitiva e racconto televisivo</a><span class="results-meta">Femminicidi e diritti · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          </ol>
+        </div>
+
+        <div class="results-group" style="margin-top:38px">
+          <h3>Politica e storia <span>· 1</span></h3>
+          <ol class="results-list">
+            <li><div><a href="#berlinguer">Ricerca Berlinguer: la carica, la politica e il caso di Sofia</a><span class="results-meta">Politica e storia · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span></div></li>
+          </ol>
+        </div>
+
+        <div class="results-group" style="margin-top:38px">
+          <h3>Rassegne <span>· 1</span></h3>
+          <ol class="results-list">
+            <li><div><a href="#messaggero">Da Il Messaggero: la rassegna sui casi del sito</a><span class="results-meta">Rassegne · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Articoli collegati ai dossier, con sintesi originali e link alla testata.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-professional">
+      <h3>Risultati professionali e di trasparenza</h3>
+      <p>Accanto ai 26 articoli e dossier, il sito rende verificabili profilo, metodo e canali di contatto: sono le evidenze con cui Beatrice si presenta come project worker e critica giornalistica.</p>
+      <ol class="results-list">
+        <li><div><a href="#portfolio">Portfolio · Progetti e competenze</a><span class="results-meta">Profilo professionale · Pubblicato sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">8 ambiti di collaborazione collegati a progetti e dossier, 6 progetti, esperienze e competenze. La nuova foto nel Portfolio è del 16 dicembre 2026.</span></div></li>
+        <li><div><a href="files/scheda-presentazione-beatrice.pdf" download>Scheda di presentazione scaricabile (PDF)</a><span class="results-meta">Profilo professionale · Pubblicata sul sito il <time datetime="2026-12-16">16 dicembre 2026</time></span><span class="results-note">Una pagina con foto, profilo, otto ambiti, sei progetti, metodo sulle fonti e percorso di lettura, da allegare o inoltrare in azienda.</span></div></li>
+        <li><div><a href="#contatti">Contatti in tre percorsi tramite GitHub Issues</a><span class="results-meta">Contatti · Pubblicati sul sito il <time datetime="2026-12-16">16 dicembre 2026</time></span><span class="results-note">Proposta di collaborazione, segnalazione di correzione e diritto di replica, con moduli predisposti nelle <a href="https://github.com/beatrice-www/beatrice-www/issues" target="_blank" rel="noopener">Issues del repository GitHub</a>. Le Issues sono pubbliche: non inviare dati personali o documenti sensibili.</span></div></li>
+        <li><div><a href="#relazione-trasparenza">Relazione e trasparenza</a><span class="results-meta">Trasparenza · Pubblicata sul sito il <time datetime="2026-12-15">15 dicembre 2026</time></span><span class="results-note">Dove, quando e perché è nato questo sito, quale intelligenza artificiale è stata usata, con quali limiti e con quali correzioni dichiarate.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- PAGINE REDAZIONALI -->
   <section class="block" id="metodo">
     <div class="sec-head"><h2>Metodo, fonti e garanzie</h2><p>Come lavoriamo e come segnalare un errore</p></div>
@@ -3575,6 +3706,7 @@
     <a href="#oriana-fallaci">Oriana Fallaci</a>
     <a href="#nlp-miliani">NLP e Martina Miliani</a>
     <a href="#portfolio">Portfolio</a>
+    <a href="#risultati">Risultati</a>
     <a href="#biografia">Biografia</a>
     <a href="#correzioni">Correzioni e replica</a>
     <a href="#privacy">Privacy</a>
