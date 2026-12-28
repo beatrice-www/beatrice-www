@@ -195,6 +195,10 @@
   .case-note p{margin:0 0 10px}
   .case-note p:last-child{margin-bottom:0}
   .updated{font-family:var(--sans);font-size:.82rem;font-weight:700;color:var(--muted);margin:-12px 0 22px}
+  .case-status.case-status--four{grid-template-columns:repeat(2,1fr)}
+  .case-status--four article:nth-child(2n){border-right:0}
+  .case-status--four article:nth-child(n+3){border-top:1px solid var(--rule-soft)}
+  @media (max-width:900px){.case-status.case-status--four{grid-template-columns:1fr}.case-status--four article:nth-child(n+3){border-top:0}}
   @media (max-width:900px){.case-status{grid-template-columns:1fr}.case-status article{border-right:0;border-bottom:1px solid var(--rule-soft)}.case-status article:last-child{border-bottom:0}}
 
   /* completion: navigation, index, new case files, editorial pages */
@@ -2107,10 +2111,10 @@
 
     <div class="doc-note">
       <h3>Scheda · Il caso Irene Pivetti: prescritto non è</h3>
-      <p>Questa sezione ospita la scheda su Irene Pivetti, ex presidente della Camera, per una precisazione necessaria: <strong>secondo le fonti disponibili, nessuno dei suoi procedimenti risulta chiuso per prescrizione</strong>. Le formule finora pronunciate sono altre — annullamento con rinvio, rinvio a giudizio, richiesta di rinvio a giudizio — e confonderle con la prescrizione falserebbe lo stato dei processi. Accuse e difese sono riportate qui sotto per ciascun filone; per Pivetti e per tutti i coimputati e coindagati vale la presunzione di innocenza fino a eventuale sentenza definitiva.</p>
+      <p>Questa sezione ospita la scheda su Irene Pivetti, ex presidente della Camera, per una precisazione necessaria: <strong>secondo le fonti disponibili, nessuno dei suoi procedimenti risulta chiuso per prescrizione</strong>. Le formule finora pronunciate sono altre — annullamento con rinvio, rinvio a giudizio, richiesta di rinvio a giudizio e un processo in corso a San Marino — e confonderle con la prescrizione falserebbe lo stato dei processi. Accuse e difese sono riportate qui sotto per ciascun filone; per Pivetti e per tutti i coimputati e coindagati vale la presunzione di innocenza fino a eventuale sentenza definitiva.</p>
     </div>
 
-    <div class="case-status">
+    <div class="case-status case-status--four">
       <article>
         <p class="label">Filone Ferrari · Milano</p>
         <h3>Condanna annullata con rinvio: nuovo appello</h3>
@@ -2126,14 +2130,21 @@
         <h3>Chiesto il processo, decide il giudice preliminare</h3>
         <p>La Procura di Milano ha chiesto il rinvio a giudizio per Pivetti e altre otto persone nell’inchiesta sulla compravendita dalla Cina, per 35 milioni di euro, di mascherine durante l’emergenza Covid: secondo i pm ne sarebbe stata consegnata una quantità pari a un valore di 10 milioni, di qualità scadente e con falso marchio CE. Al centro c’è Only Italia Logistics, di cui Pivetti è stata amministratrice delegata dal 2018 al 2022, anno del fallimento; le accuse, a vario titolo, sono frode in forniture pubbliche, bancarotta, appropriazione indebita, riciclaggio e autoriciclaggio, per 67 capi complessivi. Un dibattimento iniziato a Busto Arsizio nel novembre 2024 si era bloccato: ora la parola spetta al giudice dell’udienza preliminare di Milano. Una richiesta di processo non è una condanna.</p>
       </article>
+      <article>
+        <p class="label">Filone evasione fiscale · San Marino</p>
+        <h3>Processo iniziato nel settembre 2026</h3>
+        <p>Secondo Insider.sm, che riprende la ricostruzione di Libertas (30 settembre 2026), Pivetti è imputata davanti al Tribunale della Repubblica di San Marino per evasione fiscale (art. 389, primo comma, del codice penale sammarinese), nella qualità di amministratrice di una società con sede sul Titano. Alla prima udienza, davanti al giudice Fabio Giovagnoli, la Procura fiscale ha chiesto correzioni materiali al capo di imputazione e l’Eccellentissima Camera si è costituita parte civile chiedendo il risarcimento del danno patrimoniale e non patrimoniale che, secondo l’accusa, sarebbe stato causato dal discredito arrecato all’amministrazione finanziaria. La difesa (avvocati Filippo Cocco e Margherita Albertini) non si è opposta né alle modifiche né alla costituzione di parte civile; il giudice ha dichiarato aperta l’istruttoria dibattimentale, con i testimoni da ascoltare nella successiva udienza. È un’ipotesi accusatoria all’inizio del dibattimento, non una condanna né una prescrizione: vale la presunzione di innocenza.</p>
+      </article>
     </div>
 
     <p class="sources">Fonti sul caso Pivetti:
       <a href="https://ciaoup.it/adn-news/comunicati/irene-pivetti-cassazione-accoglie-ricorso-annullata-con-rinvio-condanna-a-4-anni?action=genpdf&amp;id=97563" target="_blank" rel="noopener">Adnkronos, Cassazione annulla con rinvio la condanna Ferrari, 9 luglio 2026</a> ·
       <a href="https://www.tuttigiornali.it/irene-pivetti-a-processo-a-roma-per-bancarotta/" target="_blank" rel="noopener">Rinvio a giudizio a Roma per bancarotta, 10 novembre 2026</a> ·
       <a href="https://www.ultimora.eu/irene-pivetti-a-processo-per-bancarotta-laccusa-sottratti-libri-contabili-e-oltre-34mila-euro" target="_blank" rel="noopener">Adnkronos, accuse e difesa nel processo romano</a> ·
-      <a href="https://snapp.social/tags/BustoArsizio" target="_blank" rel="noopener">Il Fatto Quotidiano, chiesto il processo per le mascherine (scheda aggregata)</a>
+      <a href="https://snapp.social/tags/BustoArsizio" target="_blank" rel="noopener">Il Fatto Quotidiano, chiesto il processo per le mascherine (scheda aggregata)</a> ·
+      <a href="https://insider.sm/irene-pivetti-a-processo-a-san-marino-per-evasione-fiscale/" target="_blank" rel="noopener">Insider.sm (da Libertas), processo a San Marino per evasione fiscale, 30 settembre 2026</a>
     </p>
+    <p class="updated">Ultimo controllo: 28 dicembre 2026</p>
 
     <div class="case-note">
       <h3>Come leggere le formule: un piccolo glossario</h3>
